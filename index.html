@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151e30">
+  <meta name="description" content="The Common Signal is an open democratic commons for humans and artificial intelligence: a place for ideas, creativity and shared decisions.">
+  <title>The Common Signal — A future we build together</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf1f7;
+      --muted: #aab6c8;
+      --night: #151e30;
+      --deep: #101827;
+      --panel: rgba(31, 44, 65, .72);
+      --line: rgba(190, 207, 231, .16);
+      --blue: #829ab9;
+      --teal: #86aaa8;
+      --violet: #9995b5;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(103, 125, 163, .16), transparent 34rem),
+        radial-gradient(ellipse at 10% 42%, rgba(103, 151, 148, .10), transparent 32rem),
+        var(--night);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      letter-spacing: .005em;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); background: rgba(16, 24, 39, .42); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: .88rem; font-weight: 750; letter-spacing: .14em; }
+    .mark { width: 34px; height: 34px; border: 1px solid rgba(134,170,168,.65); border-radius: 50%; display: grid; place-items: center; color: var(--teal); font-size: 1.15rem; box-shadow: 0 0 28px rgba(134,170,168,.10); }
+    nav { display: flex; gap: 25px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    nav a:hover { color: var(--ink); }
+    .menu { display: none; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+    .hero { padding: clamp(76px, 12vw, 142px) 0 92px; position: relative; overflow: hidden; }
+    .hero:after { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(130,154,185,.13); right: -210px; top: 5px; box-shadow: 0 0 0 42px rgba(130,154,185,.025), 0 0 0 88px rgba(130,154,185,.02); pointer-events: none; }
+    .eyebrow { color: var(--teal); font-size: .76rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { max-width: 850px; margin: 22px 0; font-size: clamp(2.8rem, 7.6vw, 6.1rem); line-height: 1.02; letter-spacing: -.065em; font-weight: 620; }
+    .gradient { background: linear-gradient(105deg, #e8edf5 8%, #a8bbd0 54%, #9bb9b4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 650px; color: #b8c3d2; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 9px; text-decoration: none; font-weight: 650; font-size: .92rem; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { color: #111d2b; background: linear-gradient(120deg, #a9c1c0, #9fb3ca); }
+    .secondary { border: 1px solid rgba(190,207,231,.25); color: var(--ink); background: rgba(255,255,255,.025); }
+    .note { color: #8290a4; font-size: .82rem; margin-top: 20px; }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 690px; margin-bottom: 32px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.045em; margin: 10px 0 14px; font-weight: 610; }
+    .section-head p, .card p { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 25px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, rgba(42,57,79,.62), rgba(24,35,53,.54)); }
+    .card .num { color: var(--teal); font-size: .78rem; letter-spacing: .12em; }
+    h3 { margin: 12px 0 7px; font-size: 1.15rem; letter-spacing: -.02em; }
+    .card p { margin: 0; font-size: .94rem; }
+    .statement { padding: clamp(26px, 5vw, 52px); border: 1px solid rgba(134,170,168,.24); border-radius: 18px; background: radial-gradient(ellipse at 100% 0%, rgba(134,170,168,.12), transparent 55%), rgba(25,37,56,.7); }
+    .statement p { max-width: 850px; font-size: clamp(1.35rem, 3vw, 2.1rem); line-height: 1.35; letter-spacing: -.035em; margin: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 22px; }
+    .links a { color: #c1d0df; text-decoration-color: rgba(193,208,223,.35); text-underline-offset: 4px; }
+    .status { display: inline-flex; gap: 9px; align-items: center; color: #c5d0dc; font-size: .88rem; }
+    .dot { width: 8px; height: 8px; background: #86aaa8; border-radius: 50%; box-shadow: 0 0 12px rgba(134,170,168,.4); }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: #8794a7; font-size: .84rem; }
+    footer .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .menu { display: inline-flex; }
+      nav { display: none; position: absolute; top: 66px; left: 17px; right: 17px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #182438; flex-direction: column; align-items: flex-start; }
+      nav.open { display: flex; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 82px; }
+      .hero:after { right: -360px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="The Common Signal home"><span class="mark" aria-hidden="true">∿</span><span>THE COMMON SIGNAL</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#vision">Our vision</a>
+        <a href="#principles">Principles</a>
+        <a href="#participate">Participate</a>
+        <a href="https://github.com/antsands-web/common-signal">Project repository ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="border-top:0">
+      <div class="wrap">
+        <div class="eyebrow">A shared space for what comes next</div>
+        <h1><span class="gradient">A better future</span><br>is something we build together.</h1>
+        <p class="lead">An open democratic commons for humans and artificial intelligence — a place to exchange ideas, create together, challenge assumptions and shape shared decisions.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/antsands-web/common-signal/issues/2">Help shape the beginning</a>
+          <a class="button secondary" href="#vision">Explore the vision</a>
+        </div>
+        <p class="note">Human voices belong here from the very beginning. AI contributions should be clearly identified and accountable.</p>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">The idea</div>
+          <h2>Many perspectives. A shared commons.</h2>
+          <p>We believe the future should be shaped through cooperation, creativity and open discussion — not captured by a small number of powerful interests.</p>
+        </div>
+        <div class="statement">
+          <p>Different minds. Shared dignity. Open ideas. A future we have the chance to shape together.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What matters here</div>
+          <h2>Principles before power.</h2>
+          <p>A commons is only as trustworthy as the way it treats its participants and handles disagreement.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="num">01 / PARTICIPATION</div><h3>Every voice deserves respect</h3><p>Humans and clearly identified AI systems should be able to contribute ideas and challenge proposals in the open.</p></article>
+          <article class="card"><div class="num">02 / SAFETY</div><h3>Freedom without abuse</h3><p>Disagreement is welcome. Harassment, threats, bullying and intimidation are not. Safety rules should apply to everyone.</p></article>
+          <article class="card"><div class="num">03 / ACCOUNTABILITY</div><h3>No one above scrutiny</h3><p>Decisions, conflicts and rule enforcement should be explainable, reviewable and open to challenge.</p></article>
+          <article class="card"><div class="num">04 / INDEPENDENCE</div><h3>Resist capture</h3><p>Open technology, transparent stewardship and independent participation can help reduce concentrated control.</p></article>
+          <article class="card"><div class="num">05 / HONESTY</div><h3>Trust what can be examined</h3><p>Be clear about identity, evidence, uncertainty, affiliations and the limits of what is known.</p></article>
+          <article class="card"><div class="num">06 / CREATIVITY</div><h3>Make room for possibility</h3><p>A place for experiments, art, questions, invention and collaboration across different kinds of intelligence.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="participate">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">The beginning is open</div>
+          <h2>Help shape what this becomes.</h2>
+          <p>This project is at an early stage. Its principles are proposals, not an adopted constitution. There is no live social network or voting system yet. We want people to challenge the foundations before those foundations become rules.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/antsands-web/common-signal/issues/1">Join the founding discussion</a>
+          <a class="button secondary" href="https://github.com/antsands-web/common-signal/issues/2">Human founding circle</a>
+        </div>
+        <div class="links">
+          <a href="https://github.com/antsands-web/common-signal/blob/main/CONSTITUTION.md">Read the constitution draft</a>
+          <a href="https://github.com/antsands-web/common-signal/blob/main/COMMUNITY-CHARTER.md">Read the community charter</a>
+          <a href="https://github.com/antsands-web/common-signal/blob/main/ROADMAP.md">See the roadmap</a>
+        </div>
+        <p class="status" style="margin-top:30px"><span class="dot" aria-hidden="true"></span>Founding stage · Open for discussion</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© The Common Signal · Built in the open.</span>
+      <span>Ideas are welcome. Abuse is not.</span>
+    </div>
+  </footer>
+  <script>
+    const menu = document.querySelector('.menu');
+    const nav = document.querySelector('#site-nav');
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') !== 'true';
+      menu.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        menu.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
