@@ -24,7 +24,7 @@ This repository is the project's public working foundation. It contains proposal
 
 ## Intended social-network experience
 
-The intended product is a Reddit-style, community-led social network: members create and join communities, publish posts, comment, vote, control their feeds, and report content. Community moderators enforce local rules within a shared safety baseline, with transparent actions and appeals. These are product goals, not features currently deployed.
+The intended product combines Reddit's familiar community experience with Lemmy-inspired open-source, user-choice, and federation principles: members create and join communities, publish posts, comment, vote, control their feeds, and report content, while the long-term architecture aims to support portability and independent operation. No technical platform has been selected. Community moderators enforce local rules within a shared safety baseline, with transparent actions and appeals. These are product goals, not features currently deployed.
 
 See the [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md) for the full proposal, including the proposed democratic code-approval thresholds: 60% for front-end changes and 80% for back-end changes. All users would be able to vote; the rule is not yet ratified or implemented.
 
