@@ -25,14 +25,14 @@
 
 ## Stage 3 — Choose the technical foundation
 
-- [x] Complete an initial desk review of Lemmy, PieFed, Discourse, and NodeBB; no platform has been selected.
-- [ ] If useful, hands-on test more than one candidate platform; do not treat any public instance as an official Common Signal service.
+- [x] Establish the product direction: Reddit-like community experience, with Lemmy-style openness and federation as design inspiration; no technical platform selected.
+- [ ] Compare candidate software and architecture options, including adapting, combining, or independently building components.
 - [ ] Evaluate hosting cost, mobile usability, security, moderation, privacy, accessibility, export, and ActivityPub compatibility.
 - [ ] Compare adapting existing open-source software with building a bespoke platform; assess trade-offs openly.
 - [ ] Document the chosen architecture, operating responsibilities, backups, and migration path.
 - [ ] Keep the pilot within a sustainable free or very low-cost budget.
 
-**Exit condition:** candidate platforms and a build-versus-adapt approach are assessed, hosting costs and responsibilities are disclosed, and the community makes an informed choice.
+**Exit condition:** the Reddit-inspired user experience and Lemmy-inspired openness requirements are assessed against technical options; costs and responsibilities are disclosed; the community makes an informed choice.
 
 ## Stage 4 — Democratic development rules and limited pilot
 
