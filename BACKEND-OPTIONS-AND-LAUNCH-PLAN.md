@@ -111,3 +111,12 @@ The initial comparison focused on backend-as-a-service products and PocketBase. 
 These are research candidates, not endorsements. A promising repository or feature list is not proof of production readiness. Check release history, security advisories, maintainers, licence, migration/backup procedures and live moderator workflows before any deployment.
 
 The separate [backend-neutral architecture blueprint](BACKEND-NEUTRAL-ARCHITECTURE.md) defines a portable data model and API boundary so that the project can compare these options without becoming locked to one provider.
+
+
+## Hosting comparison and deployment route
+
+A separate, current hosting comparison now covers cooperative/managed operators, self-managed EU VPS hosting, and Bonfire Mosaic co-design. It includes a common provider-question list, the required privacy/security/exit checks, and staged deployment gates:
+
+- [Hosting Comparison and Implementation Plan](HOSTING-COMPARISON-AND-IMPLEMENTATION-PLAN.md)
+
+The current recommendation is to obtain written cooperative-hosting quotes first, benchmark them against self-managed hosting, and provision nothing until the founder explicitly approves the provider, total cost, data terms and operating responsibilities. No provider has been contacted and no account or server has been created.
