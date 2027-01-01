@@ -27,49 +27,58 @@ The Common Signal is intended to develop its own identity and let its users shap
 
 ## Candidate assessment — revised priority after initial Android interface review
 
-### 1. PieFed — leading candidate to evaluate
+### 1. Bonfire — new high-priority candidate
+
+- Project and features: https://bonfirenetworks.org/features/
+- Documentation: https://bonfirenetworks.org/docs/
+- FAQ and governance approach: https://bonfirenetworks.org/faq/
+- Source: https://github.com/bonfire-networks/bonfire-app
+
+Bonfire is now a serious candidate, not merely a distant alternative. Its current materials describe modular community spaces, configurable roles, flag-and-review moderation, personal and instance-level blocking/silencing, shared blocklists, optional removal of engagement mechanics, multiple federation modes including allow-listed Archipelago mode, data export/import, identity migration, and a progressive web app. It is designed as a framework of extensions rather than a fixed monolithic social-network product. Its stated direction emphasises an ecosystem of independently governed communities and cooperative hosting rather than one flagship instance.
+
+This aligns strongly with Common Signal's interests in community autonomy, user control, portability and federation. It may also allow a more distinctive visual and text-rich experience than adapting a fixed Reddit clone.
+
+Important qualification: Bonfire is modular and its flavours/extensions have different maturity levels. Current documentation says Bonfire Social 1.0 is at release-candidate stage in the docs surfaced for this review, while other flavours remain alpha or beta. The project also publishes a v1.1.0 community beta documentation line. We must identify the exact stable/recommended release, extension compatibility and production support status before any deployment. Do not assume all advertised modules are stable or included in one ready-made product.
+
+### 2. Lemmy — principal community-platform comparison
+
+- Project: https://join-lemmy.org/
+- Source: https://github.com/LemmyNet/lemmy
+- Documentation: https://join-lemmy.org/docs/
+
+Lemmy has a close match for communities, posts, threaded comments, voting and moderation, while federation is already part of its architecture. It remains important to compare its technical maturity and tools. Its default presentation is more text-heavy, which can still inform readable discussion and AI-friendly text access. Lemmy is a comparison candidate, not an endorsement or a decision to use its software.
+
+Its administrator and instance governance model does not itself provide Common Signal's democratic ownership or member-controlled governance. These would need separate design and implementation.
+
+### 3. PieFed — promising UX candidate, but production-readiness concern
 
 - Project: https://join.piefed.social/
 - Features: https://join.piefed.social/features/
+- Roadmap: https://join.piefed.social/roadmap/
 - Installation: https://join.piefed.social/docs/installation/
 - Developer documentation: https://join.piefed.social/docs/developers/
 
-The initial Android interface review found PieFed's presentation more visually engaging and closer to the welcoming, modern, phone-first experience desired for The Common Signal. This makes it the leading candidate for the next evaluation. That is a user-experience preference based on initial inspection, not proof of technical superiority or a production selection.
+The initial Android interface review found PieFed's presentation visually engaging and close to the welcoming, modern, phone-first experience desired for The Common Signal. Its published feature list includes community tools, moderation/reporting, instance blocking, low-bandwidth mode, private voting options and chat.
 
-PieFed is a federated, open-source Reddit-style platform. Its published features include communities, feeds, polls, events, wikis, flairs, reactions and moderation tools. Its installation guide specifies a minimum of 2 CPU cores, 4 GB RAM and 40 GB storage, and suggests doubling CPU and RAM for a server with more than 10 people. Those are the project's published guidance, not an independent benchmark.
+However, PieFed's own roadmap currently describes it as pre-release software, says it is suitable for developers to contribute to rather than production use, and says its demo/beta site is not ready to be treated as a permanent fediverse home. This is a material launch risk. PieFed remains worth testing and monitoring, but it should not be treated as the default production choice until its maintainers declare a production-ready release and the security, upgrade and backup story is verified.
 
-### 2. Lemmy — principal technical comparison
-
-- Project: https://join-lemmy.org/
-- Source: https://github.com/LemmyNet/lemmy
-- Documentation: https://join-lemmy.org/docs/
-
-Lemmy has a close match for communities, posts, threaded comments, voting and moderation, while federation is already part of its architecture. It remains important to compare its technical maturity and tools, but the initial Android interface review found its presentation less suitable as a visual design reference for Common Signal. Its text-heavy style may still inform readable discussion and AI-friendly text access. This is a comparison candidate, not an endorsement or a decision to use Lemmy software.
-
-### 3. Discourse — specialist alternative
-
-- Project: https://join-lemmy.org/
-- Source: https://github.com/LemmyNet/lemmy
-- Documentation: https://join-lemmy.org/docs/
-
-Lemmy is the strongest first candidate to investigate because its core experience closely matches the required communities, posts, threaded comments, voting and moderation, while federation is already part of its architecture. Its project describes the software as open source under the AGPL licence and self-hostable. The project also lists mobile apps for Android and other platforms.
-
-**This is a research priority, not a platform selection.** We still need to test whether its administration, user experience, moderation, governance customisation, and operating requirements are suitable.
-
-### 3. Discourse — specialist alternative
+### 4. Discourse — mature discussion-focused alternative
 
 - Project: https://www.discourse.org/
 - Open source: https://www.discourse.org/open-source
+- Source: https://github.com/discourse/discourse
 - Installation: https://github.com/discourse/discourse/blob/main/docs/INSTALL.md
 
-Discourse is a mature open-source discussion platform with established moderation and trust features. Its core experience is more traditional forum-oriented than Reddit, so it is less aligned with the intended primary interface.
+Discourse is a mature open-source discussion platform with long-form topics, replies, trust levels, moderation queues, invite-only controls, plugins, APIs, PostgreSQL and a substantial operational history. Its own materials emphasise complete data export and self-hosting. It is less naturally aligned with Reddit-style voting and federated community feeds, but may be a strong choice if reliable discussion and moderation matter more than federation in the first release.
 
-### 4. NodeBB — specialist alternative
+Its GPL-2.0-or-later licence and contributor licence agreement should be reviewed before extensive customisation or contribution.
+
+### 5. NodeBB — specialist forum alternative
 
 - Project: https://nodebb.org/
 - ActivityPub documentation: https://docs.nodebb.org/activitypub/
 
-NodeBB is flexible open-source forum software with ActivityPub support documented for version 4 and later. Its core experience is more forum-oriented, so it is a secondary candidate.
+NodeBB is flexible open-source forum software with ActivityPub support documented for version 4 and later. Its core experience is more forum-oriented, so it remains a secondary candidate.
 
 ## User experience direction: visual and text-rich by design
 
@@ -102,9 +111,9 @@ The comparison should cover:
 
 ## Next steps
 
-- [ ] Review PieFed's live interface on an Android phone as the leading visual/UX candidate, without creating an account or treating an external instance as the official Common Signal service.
+- [ ] Review Bonfire and Lemmy on Android, and PieFed only as a pre-release UX reference, without creating accounts or treating external instances as the official Common Signal service.
 - [ ] Review Lemmy in the same way as the text-heavy and technical comparison.
-- [ ] Compare visual browsing and dense text reading, accessibility, low-bandwidth use, feed controls and content-safety controls.
+- [ ] Compare visual browsing and dense text reading, accessibility, low-bandwidth use, feed controls and content-safety controls across Bonfire, Lemmy and Discourse.
 - [ ] Compare the actual moderation and administration tools.
 - [ ] Check the licences and the practical implications of customising each candidate.
 - [ ] Establish realistic hosting and maintenance costs before any deployment.
@@ -196,7 +205,7 @@ Open-source licensing supports the ability to inspect, modify and self-host soft
 
 ### Recommendation
 
-**Proceed to a controlled evaluation of PieFed as the leading candidate, while retaining Lemmy as the principal technical and text-focused comparison. Do not yet adopt either platform as the production foundation.**
+**Proceed to a controlled comparative evaluation of Bonfire and Lemmy, with Discourse as the mature discussion-focused control and PieFed monitored as a promising but currently pre-release UX candidate. Do not yet adopt any platform as the production foundation.**
 
 The prototype should be private, disposable, contain no real member data, and run only on infrastructure that has been explicitly approved and is genuinely free or otherwise within an agreed budget. It should test the balanced visual-and-text experience, not merely whether the software's default theme looks acceptable. If no suitable no-cost environment is available, perform the evaluation through official demos, documentation and source review instead; do not start a paid trial or enter payment details.
 
