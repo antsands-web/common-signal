@@ -39,7 +39,7 @@ main{width:min(480px,calc(100% - 28px));margin:42px auto;flex:1}.eyebrow{color:v
   if(!/^[A-Za-z0-9_]{3,24}$/.test(username)){status.textContent='Choose a username of 3–24 letters, numbers or underscores.';return;}
   if(!email||password.length<10){status.textContent='Enter a valid email and a password of at least 10 characters.';return;}
   busy(true);status.textContent='Creating your account…';
-  try{const {data,error}=await client.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.href.split('#')[0]}});if(error)throw error;
+  try{const {data,error}=await client.auth.signUp({email,password,options:{data:{username},emailRedirectTo:'https://thecommonsignal.cloud/account.html'}});if(error)throw error;
    status.textContent=data.session?'Account created. You are signed in.':'Account request received. Check your email for a confirmation link before signing in.';
   }catch(e){status.textContent=e.message||'Registration could not be completed.';}finally{busy(false);}
  });
