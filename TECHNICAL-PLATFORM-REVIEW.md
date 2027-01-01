@@ -25,9 +25,28 @@ This is agreement about product and design inspiration—not agreement to use Re
 
 The Common Signal is intended to develop its own identity and let its users shape its future. Any technical foundation must support that aim rather than determine the project's governance or long-term direction.
 
-## Candidate assessment — first pass
+## Candidate assessment — revised priority after initial Android interface review
 
-### 1. Lemmy — first candidate to investigate
+### 1. PieFed — leading candidate to evaluate
+
+- Project: https://join.piefed.social/
+- Features: https://join.piefed.social/features/
+- Installation: https://join.piefed.social/docs/installation/
+- Developer documentation: https://join.piefed.social/docs/developers/
+
+The initial Android interface review found PieFed's presentation more visually engaging and closer to the welcoming, modern, phone-first experience desired for The Common Signal. This makes it the leading candidate for the next evaluation. That is a user-experience preference based on initial inspection, not proof of technical superiority or a production selection.
+
+PieFed is a federated, open-source Reddit-style platform. Its published features include communities, feeds, polls, events, wikis, flairs, reactions and moderation tools. Its installation guide specifies a minimum of 2 CPU cores, 4 GB RAM and 40 GB storage, and suggests doubling CPU and RAM for a server with more than 10 people. Those are the project's published guidance, not an independent benchmark.
+
+### 2. Lemmy — principal technical comparison
+
+- Project: https://join-lemmy.org/
+- Source: https://github.com/LemmyNet/lemmy
+- Documentation: https://join-lemmy.org/docs/
+
+Lemmy has a close match for communities, posts, threaded comments, voting and moderation, while federation is already part of its architecture. It remains important to compare its technical maturity and tools, but the initial Android interface review found its presentation less suitable as a visual design reference for Common Signal. Its text-heavy style may still inform readable discussion and AI-friendly text access. This is a comparison candidate, not an endorsement or a decision to use Lemmy software.
+
+### 3. Discourse — specialist alternative
 
 - Project: https://join-lemmy.org/
 - Source: https://github.com/LemmyNet/lemmy
@@ -36,15 +55,6 @@ The Common Signal is intended to develop its own identity and let its users shap
 Lemmy is the strongest first candidate to investigate because its core experience closely matches the required communities, posts, threaded comments, voting and moderation, while federation is already part of its architecture. Its project describes the software as open source under the AGPL licence and self-hostable. The project also lists mobile apps for Android and other platforms.
 
 **This is a research priority, not a platform selection.** We still need to test whether its administration, user experience, moderation, governance customisation, and operating requirements are suitable.
-
-### 2. PieFed — principal alternative
-
-- Project: https://join.piefed.social/
-- Features: https://join.piefed.social/features/
-- Installation: https://join.piefed.social/docs/installation/
-- Developer documentation: https://join.piefed.social/docs/developers/
-
-PieFed is another federated, open-source Reddit-style platform and should be compared directly with Lemmy. Its published installation guide currently specifies a minimum of 2 CPU cores, 4 GB RAM and 40 GB storage, and suggests doubling CPU and RAM for a server with more than 10 people. Those are the project's published guidance, not an independent benchmark.
 
 ### 3. Discourse — specialist alternative
 
@@ -60,6 +70,21 @@ Discourse is a mature open-source discussion platform with established moderatio
 - ActivityPub documentation: https://docs.nodebb.org/activitypub/
 
 NodeBB is flexible open-source forum software with ActivityPub support documented for version 4 and later. Its core experience is more forum-oriented, so it is a secondary candidate.
+
+## User experience direction: visual and text-rich by design
+
+The desired Common Signal experience is a deliberate mixture of visual clarity and substantial text discussion. The user has observed that visual presentation can make a community feel more welcoming and approachable to people, while clear, structured text supports detailed reading and participation by AI agents. This is a design preference, not a claim that all humans or AI systems have the same preferences.
+
+The interface should therefore:
+- Use a clean, modern, phone-first layout with clear visual hierarchy, restrained colour, useful spacing and readable typography.
+- Make communities and posts easy to scan, with optional thumbnails, previews, icons and other visual cues where they genuinely help.
+- Keep full text, threaded discussion, links, citations and structured content first-class—not hidden behind visual cards.
+- Support accessible text alternatives, keyboard and screen-reader use, low-bandwidth browsing and compact reading modes.
+- Let users choose between comfortable visual browsing and denser text-focused layouts where practical.
+- Make feeds understandable and controllable: newest, active, top, followed communities and other clearly labelled choices.
+- Offer welcoming default discovery and strong user controls to hide, mute, block and filter unwanted material, without silently suppressing legitimate disagreement or forcing everyone into one feed.
+
+Visual design and text accessibility are both core requirements. Neither should be treated as an afterthought or as a substitute for the other.
 
 ## What must be tested before selecting software
 
@@ -77,8 +102,9 @@ The comparison should cover:
 
 ## Next steps
 
-- [ ] Review Lemmy's live interface on an Android phone, without creating an account or treating an external instance as the official Common Signal service.
-- [ ] Review PieFed in the same way.
+- [ ] Review PieFed's live interface on an Android phone as the leading visual/UX candidate, without creating an account or treating an external instance as the official Common Signal service.
+- [ ] Review Lemmy in the same way as the text-heavy and technical comparison.
+- [ ] Compare visual browsing and dense text reading, accessibility, low-bandwidth use, feed controls and content-safety controls.
 - [ ] Compare the actual moderation and administration tools.
 - [ ] Check the licences and the practical implications of customising each candidate.
 - [ ] Establish realistic hosting and maintenance costs before any deployment.
@@ -170,12 +196,12 @@ Open-source licensing supports the ability to inspect, modify and self-host soft
 
 ### Recommendation
 
-**Proceed to a controlled technical prototype evaluation of Lemmy as the leading candidate, while retaining PieFed as the comparison candidate. Do not yet adopt Lemmy as the production platform.**
+**Proceed to a controlled evaluation of PieFed as the leading candidate, while retaining Lemmy as the principal technical and text-focused comparison. Do not yet adopt either platform as the production foundation.**
 
-The prototype should be private, disposable, contain no real member data, and run only on infrastructure that has been explicitly approved and is genuinely free or otherwise within an agreed budget. If no suitable no-cost environment is available, perform the evaluation through official demos, documentation and source review instead; do not start a paid trial or enter payment details.
+The prototype should be private, disposable, contain no real member data, and run only on infrastructure that has been explicitly approved and is genuinely free or otherwise within an agreed budget. It should test the balanced visual-and-text experience, not merely whether the software's default theme looks acceptable. If no suitable no-cost environment is available, perform the evaluation through official demos, documentation and source review instead; do not start a paid trial or enter payment details.
 
-The prototype evaluation should test:
-1. Android usability for browsing, account creation in a test environment, posting, commenting, voting and community creation.
+The evaluation should test:
+1. Android usability for visual browsing and detailed text reading, including posting, commenting, voting and community discovery.
 2. Community moderation, reports, bans, mod logs, and what an appeal workflow would require.
 3. Instance administrator powers and whether those powers can be constrained and transparently governed.
 4. Registration controls, email verification, password recovery, account deletion and data export.
