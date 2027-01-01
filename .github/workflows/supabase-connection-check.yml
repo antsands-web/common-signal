@@ -1,0 +1,44 @@
+name: Check Supabase connection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  connection-check:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - name: Check required environment secrets are present
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          COMMON_SIGNAL_BACKEND: ${{ secrets.COMMON_SIGNAL_BACKEND }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_URL" || { echo "Missing SUPABASE_URL environment secret"; exit 1; }
+          test -n "$SUPABASE_PUBLISHABLE_KEY" || { echo "Missing SUPABASE_PUBLISHABLE_KEY environment secret"; exit 1; }
+          test -n "$COMMON_SIGNAL_BACKEND" || { echo "Missing COMMON_SIGNAL_BACKEND environment secret"; exit 1; }
+          case "$SUPABASE_URL" in
+            https://*.supabase.co) ;;
+            *) echo "SUPABASE_URL does not look like a Supabase project URL"; exit 1 ;;
+          esac
+          echo "All three required environment secrets are present."
+
+      - name: Check Supabase Auth API is reachable
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+          status="$(curl --silent --show-error --output /tmp/supabase-settings.json --write-out '%{http_code}' \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "$SUPABASE_URL/auth/v1/settings")"
+          if [ "$status" != "200" ]; then
+            echo "Supabase Auth API check failed with HTTP status $status."
+            exit 1
+          fi
+          echo "Supabase Auth API responded successfully (HTTP 200)."
+          rm -f /tmp/supabase-settings.json
