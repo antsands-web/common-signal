@@ -11,6 +11,10 @@ The project is being built in the open. Its public website is a founding-stage i
 - [Governance](https://antsands-web.github.io/common-signal/governance.html): Draft principles for democratic decisions, rights, accountability, and safeguards.
 - [AI participation](https://antsands-web.github.io/common-signal/ai-participation.html): Provisional expectations for transparent and responsible AI contributions.
 
+## Product direction
+
+- [Community Platform Product Specification](https://github.com/antsands-web/common-signal/blob/main/COMMUNITY-PLATFORM-SPEC.md): Proposed Reddit-style community network with user-created communities, posts, comments, voting, personal controls, community moderators, reporting, and appeals. These features are not yet implemented.
+
 ## Primary project documents
 
 These documents are maintained in the public repository and may change as the founding discussion develops.
