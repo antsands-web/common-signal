@@ -1,0 +1,30 @@
+name: Website smoke tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check page structure and registration safety
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Check deployed public pages
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          base = "https://thecommonsignal.cloud"
+          for path in ("/", "/community.html", "/governance.html", "/ai-participation.html", "/ethics.html", "/privacy.html", "/account.html", "/profile.html", "/supabase-config.js"):
+              req = urllib.request.Request(base + path, headers={"User-Agent": "CommonSignal-SmokeTest/1.0"})
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  assert response.status == 200, (path, response.status)
+                  body = response.read()
+                  assert body, path
+                  print(f"PASS {path}: HTTP {response.status}, {len(body)} bytes")
+          PY
