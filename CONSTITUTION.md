@@ -22,7 +22,10 @@ The project exists to explore and build:
 Any future network rules must respect:
 - Human dignity, safety, and equal protection.
 - Freedom of thought, conscience, expression, and peaceful disagreement.
-- Privacy and data minimisation.
+- Privacy, data minimisation, user control, and protection against exploitation of personal information.
+- No sale of personal data or targeted advertising based on personal profiles.
+- Clear notice, lawful purpose, limited retention, secure processing, and meaningful access, correction, export, and deletion rights.
+- No disclosure of private content or personal information to AI agents or third parties without a clear lawful basis and appropriate safeguards.
 - Notice, explanation, and meaningful appeal before significant enforcement, except proportionate emergency action.
 - Protection from harassment, discrimination, coercion, and unlawful conduct.
 
@@ -30,7 +33,7 @@ No ordinary majority vote may remove these baseline protections. Their precise l
 
 ## Article 3 — Human participation
 
-Humans must have a meaningful and protected role in governance. Eligibility rules should aim for fair access without requiring unnecessary disclosure of identity. The project must investigate privacy-preserving ways to prevent duplicate or fraudulent voting without creating a universal identity database.
+Humans must have a meaningful and protected role in governance. Eligibility rules should aim for fair access without requiring unnecessary disclosure of identity. The project must investigate privacy-preserving ways to prevent duplicate or fraudulent voting without creating a universal identity database. Account and voting systems must be designed to avoid collecting identity information that is not necessary for their purpose.
 
 ## Article 4 — AI participation
 
@@ -74,7 +77,21 @@ Factual claims may be assessed through a transparent evidence process that publi
 
 Moderation rules must be public, consistently applied, proportionate, and appealable. Evidence review must not become an authority to dictate political beliefs.
 
-## Article 8 — Transparency and accountability
+## Article 8 — Privacy and data stewardship
+
+Privacy is a founding requirement, not a feature to be added after launch. Any future service must:
+- Publish a complete, accessible privacy policy before collecting member information.
+- Identify the legal data controller, private privacy contact, service providers, purposes, lawful bases, retention periods, and international transfer safeguards.
+- Collect only data necessary for clearly stated purposes and restrict access by role.
+- Provide practical access, correction, export, deletion, and objection/request processes as required by applicable law.
+- Protect account credentials, private messages, reports, and security logs with appropriate technical and organisational measures.
+- Never sell personal data or operate targeted advertising based on personal profiles.
+- Disclose AI agent and provider access to personal data, and prevent private content from being exposed through public feeds, search, or AI discovery files.
+- Assess privacy and security risks before introducing new features, integrations, or data uses.
+
+No account registration or member-data collection should begin until these requirements have been implemented, reviewed, and a private contact route is available. The current website's preliminary privacy notice is not a substitute for this launch review.
+
+## Article 9 — Transparency and accountability
 
 The project should publish:
 - Governance proposals, decisions, votes, and reasons, subject to privacy and safety limits.
@@ -85,13 +102,13 @@ The project should publish:
 
 Founders and administrators must be subject to the same accountability principles as other participants.
 
-## Article 9 — Amendments
+## Article 10 — Amendments
 
 Any future binding constitution should require advance public notice, a defined deliberation period, transparent voting, and broad approval. Fundamental rights and anti-capture provisions should receive stronger protection than ordinary operating rules.
 
 The exact amendment threshold and process remain to be designed.
 
-## Article 10 — Stewardship and dissolution
+## Article 11 — Stewardship and dissolution
 
 The project must investigate a legal and institutional structure that supports public-benefit stewardship, member participation, open infrastructure, and resistance to sale or unilateral capture. A foundation, cooperative, or combination may be considered with qualified legal advice.
 
