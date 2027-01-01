@@ -25,21 +25,21 @@
 
 ## Stage 3 — Choose the technical foundation
 
-- [x] Complete an initial desk review of Lemmy, PieFed, Discourse, and NodeBB; document Lemmy as the provisional preferred foundation.
-- [ ] Hands-on test a public Lemmy instance before committing to a deployment.
+- [x] Complete an initial desk review of Lemmy, PieFed, Discourse, and NodeBB; no platform has been selected.
+- [ ] If useful, hands-on test more than one candidate platform; do not treat any public instance as an official Common Signal service.
 - [ ] Evaluate hosting cost, mobile usability, security, moderation, privacy, accessibility, export, and ActivityPub compatibility.
-- [ ] Prefer a small pilot over building a bespoke social network from scratch.
+- [ ] Compare adapting existing open-source software with building a bespoke platform; assess trade-offs openly.
 - [ ] Document the chosen architecture, operating responsibilities, backups, and migration path.
 - [ ] Keep the pilot within a sustainable free or very low-cost budget.
 
-**Exit condition:** Lemmy's user experience and moderation workflows are tested, hosting costs and responsibilities are disclosed, and the community reviews the platform choice.
+**Exit condition:** candidate platforms and a build-versus-adapt approach are assessed, hosting costs and responsibilities are disclosed, and the community makes an informed choice.
 
 ## Stage 4 — Democratic development rules and limited pilot
 
 - [ ] Publish and debate the proposed code approval thresholds: 60% for front-end changes and 80% for back-end changes, with every user able to vote.
 - [ ] Agree eligibility, one-person/one-vote protections, AI participation, voting periods, quorum, emergency handling, and independent review before making the rule binding.
 - [ ] Test the governance process with non-binding proposals before relying on it for production code.
-- [ ] Build a limited social-network pilot using the selected starting software, while keeping a documented path to develop an independent Common Signal platform.
+- [ ] Build a limited social-network pilot only after the community has reviewed and approved a technical direction.
 
 ## Stage 5 — Limited social-network pilot (product capabilities)
 
