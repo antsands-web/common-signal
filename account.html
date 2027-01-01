@@ -15,12 +15,12 @@ main{width:min(480px,calc(100% - 28px));margin:42px auto;flex:1}.eyebrow{color:v
 </head>
 <body>
 <header class="top"><div class="topin"><a class="brand" href="index.html"><span class="mark">∿</span>THE COMMON SIGNAL</a><a href="index.html">← Back home</a></div></header>
-<main><section class="panel"><div class="eyebrow">MEMBER ACCOUNTS · EARLY TEST</div><h1>Join the conversation</h1><p class="lead">Create an account or sign in to access the private member test.</p>
+<main><section class="panel"><div class="eyebrow">MEMBER ACCOUNTS · EARLY TEST</div><h1>Join the conversation</h1><p class="lead">Sign in to the limited member test. New registrations are temporarily paused while the project completes its privacy and data-controller arrangements.</p>
 <div class="notice"><strong>Early testing:</strong> this is a limited technical test, not a public launch. Use a unique password you do not use elsewhere. Do not post sensitive personal information. Email confirmation may be required.</div>
 <label class="field"><span>Username (for new accounts)</span><input id="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="3–24 letters, numbers or underscores"></label>
 <label class="field"><span>Email address</span><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
 <label class="field"><span>Password</span><input id="password" type="password" autocomplete="new-password" minlength="10" placeholder="At least 10 characters" required></label>
-<button class="button" id="signup" type="button">Create account</button>
+<button class="button" id="signup" type="button" disabled aria-describedby="status">New registrations temporarily paused</button>
 <button class="button secondary" id="login" type="button">Sign in</button>
 <p id="status" role="status" aria-live="polite"></p>
 <p class="small">Passwords are handled by Supabase Authentication and are not stored in this website's code. This early test is not a guarantee of full production security or moderation.</p>
@@ -33,7 +33,7 @@ main{width:min(480px,calc(100% - 28px));margin:42px auto;flex:1}.eyebrow{color:v
  const cfg=window.COMMON_SIGNAL_CONFIG||{};
  if(!window.supabase||!cfg.url||!cfg.key){status.textContent='Account service configuration is missing. Please try again later.';signup.disabled=login.disabled=true;return;}
  const client=window.supabase.createClient(cfg.url,cfg.key);
- const busy=v=>{signup.disabled=login.disabled=v;};
+ const busy=v=>{login.disabled=v;};
  signup.addEventListener('click',async()=>{
   const username=document.getElementById('username').value.trim(),email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
   if(!/^[A-Za-z0-9_]{3,24}$/.test(username)){status.textContent='Choose a username of 3–24 letters, numbers or underscores.';return;}
