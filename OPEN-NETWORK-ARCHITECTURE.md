@@ -6,6 +6,12 @@
 
 The technical system should support user choice, interoperability, portability, transparent governance, and independent operation. It should avoid unnecessary complexity and should not depend on one company controlling the entire network.
 
+## Product model
+
+The intended member experience is a Reddit-style network organised around user-created communities. Members can publish posts, comment, vote, follow or mute communities, customise feeds, block accounts, and report possible rule violations. Each community has its own published rules and moderator team, within a shared platform-wide safety baseline.
+
+The product requirements are documented in [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md).
+
 ## Proposed components
 
 1. **Clients:** web and mobile interfaces that can connect to compatible services.
