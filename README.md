@@ -20,7 +20,7 @@ This repository is the project's public working foundation. It contains proposal
 
 ## Technical platform review
 
-- [Open-source platform comparison](TECHNICAL-PLATFORM-REVIEW.md): initial comparison of Lemmy, PieFed, Discourse, and NodeBB, with a provisional recommendation to test Lemmy first as a starting engine, not a permanent blueprint.
+- [Open-source platform comparison](TECHNICAL-PLATFORM-REVIEW.md): initial comparison of Lemmy, PieFed, Discourse, and NodeBB. No technical platform has been selected; the comparison is research only.
 
 ## Intended social-network experience
 
