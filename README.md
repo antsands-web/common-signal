@@ -28,6 +28,10 @@ The intended product combines Reddit's familiar community experience with Lemmy-
 
 See the [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md) for the full proposal, including the proposed democratic code-approval thresholds: 60% for front-end changes and 80% for back-end changes. All users would be able to vote; the rule is not yet ratified or implemented.
 
+## Account system
+
+- [Account system design](ACCOUNT-SYSTEM-DESIGN.md): requirements and implementation sequence. The current [account page](account.html) is a non-functional preview; registration is not live.
+
 ## Working documents
 
 - [Draft Constitution](CONSTITUTION.md)
