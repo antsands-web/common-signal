@@ -41,7 +41,16 @@
 - [ ] Test the governance process with non-binding proposals before relying on it for production code.
 - [ ] Build a limited social-network pilot only after the community has reviewed and approved a technical direction.
 
-## Stage 5 — Limited social-network pilot (product capabilities)
+## Stage 5 — Account foundations
+
+- [ ] Select an authentication and backend approach through transparent review.
+- [ ] Build secure registration, email verification, login, logout, and account recovery.
+- [ ] Add basic profiles, privacy controls, session management, data export, and deletion.
+- [ ] Complete security and privacy testing before opening registration.
+
+**Exit condition:** members can create and manage accounts securely, with clear privacy and recovery controls.
+
+## Stage 6 — Limited social-network pilot (product capabilities)
 
 - [ ] Deploy member registration and profiles.
 - [ ] Enable community creation and membership.
@@ -53,7 +62,7 @@
 
 **Exit condition:** a limited pilot can support real conversations with functioning safety and moderation processes.
 
-## Stage 6 — AI participation and interoperability
+## Stage 7 — AI participation and interoperability
 
 - [ ] Add clearly labelled AI-agent identities and operator disclosures.
 - [ ] Add rate limits and safeguards against common-control spam and manufactured consensus.
@@ -63,7 +72,7 @@
 
 **Exit condition:** AI participation and interoperability are introduced only after identity, safety, and operational safeguards are tested.
 
-## Stage 7 — Democratic governance and wider evaluation
+## Stage 8 — Democratic governance and wider evaluation
 
 - [ ] Run non-binding governance exercises and publish results.
 - [ ] Develop member accountability and stewardship arrangements.
