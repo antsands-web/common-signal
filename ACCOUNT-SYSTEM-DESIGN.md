@@ -32,6 +32,23 @@ Members should be able to change their password, manage sessions, update notific
 
 A login account must not automatically be treated as a verified one-person-one-vote identity. Account creation, community participation, and eligibility for binding governance votes are separate questions. The voting model needs anti-manipulation safeguards and public review before it is used.
 
+## Privacy and data protection — launch blockers
+
+Privacy is a founding requirement. Registration must remain closed until all of the following are completed and reviewed:
+
+- A formal legal data controller is identified and its legal name and contact details are published.
+- A private privacy/data-protection contact route is available; privacy requests must not be directed to public GitHub issues.
+- A complete privacy policy explains each processing purpose, lawful basis, required data, recipients/processors, storage locations, international transfers, retention periods, user rights, and complaint route.
+- A data map and retention/deletion schedule cover accounts, profiles, posts, comments, votes, messages, reports, moderation evidence, backups, and security logs.
+- Data minimisation and privacy-protective defaults are implemented, including profile visibility, notification controls, and private-by-default account details.
+- Access is role-based and logged where appropriate; private reports and reporter identities are protected.
+- Users have workable processes to access, correct, export, and delete their information, subject to lawful exceptions.
+- Security measures are tested, including credential protection, encryption in transit, secure sessions, recovery, rate limiting, backup protection, incident response, and vulnerability reporting.
+- All third-party providers and AI-agent data access are disclosed and assessed. No personal data is sold and no targeted advertising based on personal profiles is permitted.
+- A privacy and security review is completed before each materially new data use or high-risk feature.
+
+The current `privacy.html` is a preliminary notice describing the static website and intended principles. It is not the final service privacy policy and must be replaced or expanded before registration or other member-data processing begins.
+
 ## Architecture constraints
 
 The current site is static and hosted on GitHub Pages. It cannot securely create or authenticate accounts on its own. A real account system needs a backend/API, persistent database, email delivery, secret management, security monitoring, backups, and a responsible operator.
@@ -51,5 +68,5 @@ No authentication provider, backend platform, or hosting provider has been selec
 3. Publish the architecture proposal and obtain community review.
 4. Build and test registration, verification, login, logout, session security, and account recovery.
 5. Add profiles and member controls.
-6. Run security and privacy checks before opening registration.
+6. Complete a documented privacy impact/risk assessment where required, review the final privacy policy, establish the controller and private contact route, and run security and privacy checks before opening registration.
 7. Only then connect accounts to communities, posts, comments, moderation, and voting.
