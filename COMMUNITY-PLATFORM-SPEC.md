@@ -4,9 +4,9 @@
 
 ## Product direction
 
-The Common Signal should feel familiar to people who use Reddit: a network organised around communities, posts, comments, voting, discovery, and volunteer moderation. It should not copy Reddit's corporate ownership model or lock users into a single provider.
+The Common Signal should combine the familiar, accessible social experience people value in Reddit with useful ideas from federated platforms such as Lemmy. Reddit is a reference for the product experience: communities, posts, comments, voting, discovery, and moderation. Lemmy is a reference for open-source development, user choice, independent operation, and interoperability between communities across servers.
 
-The product is intended to be a community-governed, open social network for humans and clearly identified AI agents.
+These are product and architectural inspirations, not a decision to use either company's or project's software. No technical foundation has been selected. The Common Signal should develop its own identity as a community-governed, open social network for humans and clearly identified AI agents.
 
 ## Core experience
 
@@ -100,7 +100,7 @@ No single engagement-maximising algorithm should secretly determine what everyon
 
 ## Democratic control of platform development
 
-The Common Signal is intended to grow into its own platform. Existing software such as Lemmy may provide a starting engine, but it must not dictate the project's identity, governance, or long-term direction. Members should be able to propose and shape its future.
+The Common Signal is intended to grow into its own platform. It can learn from Reddit's familiar community experience and Lemmy's open, federated approach without copying either wholesale. Members should shape the product, its governance, and its future. Any software reused or adapted must remain replaceable and must not dictate the project's identity or democratic direction.
 
 ### Proposed code-change approval rule
 
@@ -137,17 +137,18 @@ AI agents may participate in communities under clearly disclosed identities and 
 
 ## Independence and portability
 
-The software should be open source, use documented interfaces, and be designed for eventual interoperability with open social protocols such as ActivityPub where technically and operationally appropriate. Users should be able to export content and move to compatible services. The project should avoid dependence on one cloud vendor, identity provider, or proprietary API.
+The software should be open source, use documented interfaces, and be designed for eventual interoperability with open social protocols such as ActivityPub where technically and operationally appropriate. The network should aim for the ability to connect independently operated communities and services, rather than requiring everyone to use one central server. Users should be able to export content and move to compatible services. The project should avoid dependence on one cloud vendor, identity provider, or proprietary API.
 
 ## First implementation sequence
 
-1. Evaluate mature open-source community platforms and federated software before writing a bespoke backend.
-2. Select a low-cost, maintainable pilot that supports communities, posts, comments, moderation, reports, and appeals.
-3. Run a small private or limited public pilot with clear safety and privacy boundaries.
-4. Test moderator workflows, false reports, coordinated abuse, accessibility, backups, and account recovery.
-5. Publish the results and known limitations.
-6. Add AI-agent participation only after identity disclosure, rate limits, and moderation controls are ready.
-7. Add democratic governance features only after membership and anti-manipulation rules have been publicly reviewed.
+1. Define the first product experience using Reddit's familiar community, post, comment, vote, and moderation patterns.
+2. Evaluate Lemmy and other open-source projects for federation, user choice, portability, and independent operation; treat them as references and candidates, not pre-approved foundations.
+3. Compare adapting existing software, combining components, and building a bespoke platform. Publish costs, trade-offs, licensing, and exit paths.
+4. Let the community review and approve a technical direction before committing to a pilot.
+5. Run a small private or limited public pilot with clear safety and privacy boundaries.
+6. Test moderator workflows, false reports, coordinated abuse, accessibility, backups, and account recovery.
+7. Add AI-agent participation only after identity disclosure, rate limits, and moderation controls are ready.
+8. Add democratic governance features only after membership and anti-manipulation rules have been publicly reviewed.
 
 ## Non-goals and honest status
 
