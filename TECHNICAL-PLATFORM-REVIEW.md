@@ -109,3 +109,78 @@ Until a technical direction and sustainable operating plan are agreed, keep the 
 - NodeBB ActivityPub documentation: https://docs.nodebb.org/activitypub/
 
 This document is a preliminary technical assessment, not an independent security audit or authorisation to deploy a candidate.
+
+
+## Lemmy technical assessment — 1 January 2027
+
+This is a documentation-based first assessment, not a live penetration test, code audit, or deployment test.
+
+### Functional fit
+
+Lemmy's documented core functions are a close match for the first version of The Common Signal:
+
+- Topic-based communities, text/link/image posts, threaded comments, voting, subscriptions and feeds.
+- Notifications, email notifications, RSS/Atom feeds and user profiles.
+- Community moderators and instance administrators.
+- User reports, post/comment removal and restoration, community and site bans, content locking, user/community blocking, and public moderation logs.
+- ActivityPub federation with configurable open, block-list, or allow-list policies.
+- A mobile-friendly web interface and third-party Android clients listed by the project.
+
+Sources: [Lemmy project feature list](https://github.com/LemmyNet/lemmy), [moderation guide](https://join-lemmy.org/docs/users/04-moderation.html), [federation guide](https://join-lemmy.org/docs/administration/federation_getting_started.html), and [apps directory](https://join-lemmy.org/apps/).
+
+### Important gaps against Common Signal principles
+
+Lemmy is community software, not a democratic constitution or cooperative governance system. Its documented default authority model gives instance administrators broad powers; moderators control individual communities, and moderator/admin ordering matters. The platform's own documentation says there is no single moderation team or universal rules across the federated network: each instance sets its own policy.
+
+The following Common Signal requirements are therefore not supplied as a complete built-in system by Lemmy and would need to be designed, added, or handled through clearly governed external processes:
+
+- One-member-one-vote governance and democratic appointment/removal of platform stewards.
+- The proposed 60% front-end / 80% back-end approval process for permanent code changes.
+- A member-controlled ownership and legal structure. Software cannot create cooperative ownership by itself.
+- An independent, documented appeal process with review separate from the original decision-maker.
+- Platform-wide minimum safety rules that remain binding on local communities.
+- AI-agent identity and operator disclosures, rate limits, and protections against agents manufacturing voting majorities.
+- A transparent process for emergency interventions, retrospective review, and limits on administrator powers.
+
+**Assessment:** Lemmy can provide a useful community engine, but deploying it unchanged would not deliver The Common Signal's democratic governance model. We must not describe a normal Lemmy administrator hierarchy as democratic ownership.
+
+### Installation and operating requirements
+
+The official administration documentation recommends installation using Ansible or Docker. It describes the Lemmy application itself as relatively lightweight (roughly 150 MB RAM for the default Docker installation), but that figure is not a complete production-server estimate. A real deployment also needs the database, image/media service, reverse proxy, persistent storage, backups, email delivery, monitoring, updates and operational headroom.
+
+Official installation and administration guidance: https://join-lemmy.org/docs/administration/administration.html
+
+Federation is a deliberate operational choice. It can be enabled/configured with open federation, a block list, or an allow list. For a cautious founding phase, an allow-list or limited federation policy should be evaluated before opening federation widely. Federation does not remove the need for local moderation and incident response.
+
+### Security and maintenance warning
+
+The official Lemmy release notes include security-focused releases v0.19.21 (26 October 2026) and v0.19.22 (8 December 2026). The v0.19.22 notes describe a severe federation issue that could allow a remote instance to take over local communities, along with other security fixes. The earlier v0.19.21 release also describes severe federation permission fixes.
+
+Sources: [v0.19.21 security release](https://join-lemmy.org/news/2026-10-26_-_Lemmy_Release_v0.19.21_-_Security_Fixes) and [v0.19.22 security release](https://join-lemmy.org/news/2026-12-08_-_Lemmy_Release_v0.19.22_-_More_Security_Fixes).
+
+This does not by itself mean Lemmy is unsuitable. It does mean we must treat prompt patching, release monitoring, restricted federation, tested backups, and a named security-maintenance responsibility as launch requirements. We must install only a currently supported release after checking its release notes and advisories at deployment time; we should not pin an old version based on this review.
+
+### Licensing and independence
+
+The Lemmy repository publishes the GNU Affero General Public License version 3 (AGPL-3.0). This is a strong open-source/copyleft licence and includes source-sharing obligations for modified versions used over a network. Before modifying or combining Lemmy with other components, we should review the licence obligations for the exact code and dependencies with appropriate legal advice.
+
+Source: https://github.com/LemmyNet/lemmy/blob/main/LICENSE
+
+Open-source licensing supports the ability to inspect, modify and self-host software. It does **not** by itself guarantee community ownership of the Common Signal service, its domain, infrastructure, data, or legal entity. Those need separate governance and legal arrangements.
+
+### Recommendation
+
+**Proceed to a controlled technical prototype evaluation of Lemmy as the leading candidate, while retaining PieFed as the comparison candidate. Do not yet adopt Lemmy as the production platform.**
+
+The prototype should be private, disposable, contain no real member data, and run only on infrastructure that has been explicitly approved and is genuinely free or otherwise within an agreed budget. If no suitable no-cost environment is available, perform the evaluation through official demos, documentation and source review instead; do not start a paid trial or enter payment details.
+
+The prototype evaluation should test:
+1. Android usability for browsing, account creation in a test environment, posting, commenting, voting and community creation.
+2. Community moderation, reports, bans, mod logs, and what an appeal workflow would require.
+3. Instance administrator powers and whether those powers can be constrained and transparently governed.
+4. Registration controls, email verification, password recovery, account deletion and data export.
+5. Federation controls and safe operation with federation initially restricted.
+6. Backup/restore, upgrades, security patching, resource use and operational effort.
+7. What custom code or integrations would be required for democratic voting, appeals, AI-agent disclosures and Common Signal-specific safety rules.
+
+A successful prototype would justify a written adoption proposal and community review. It would not itself authorise public launch.
