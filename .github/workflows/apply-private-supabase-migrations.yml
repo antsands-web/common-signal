@@ -40,7 +40,7 @@ jobs:
           psql "host=$SUPABASE_DB_HOST port=5432 dbname=postgres user=postgres.$SUPABASE_PROJECT_REF sslmode=require" \
             --set ON_ERROR_STOP=1 \
             --file backend/supabase/migrations/0001_profiles.sql \
-            --file backend/supabase/migrations/0002_discussion_core.sql \\
+            --file backend/supabase/migrations/0002_discussion_core.sql \
             --file backend/supabase/migrations/0003_auth_profile_trigger.sql
           unset PGPASSWORD SUPABASE_DB_PASSWORD
           echo "Private prototype migrations applied."
