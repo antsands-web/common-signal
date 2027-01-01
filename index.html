@@ -39,7 +39,7 @@
     header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); background: rgba(16, 24, 39, .42); }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: .88rem; font-weight: 750; letter-spacing: .14em; }
-    .mark { width: 34px; height: 34px; border: 1px solid rgba(134,170,168,.65); border-radius: 50%; display: grid; place-items: center; color: var(--teal); font-size: 1.15rem; box-shadow: 0 0 28px rgba(134,170,168,.10); }
+    .brand img { display:block; width:38px; height:38px; }
     nav { display: flex; gap: 25px; align-items: center; }
     nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
     nav a:hover { color: var(--ink); }
@@ -88,12 +88,12 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="The Common Signal home"><span class="mark" aria-hidden="true">∿</span><span>THE COMMON SIGNAL</span></a>
+      <a class="brand" href="#top" aria-label="The Common Signal home"><img src="logo.svg" alt="" width="38" height="38"><span>THE COMMON SIGNAL</span></a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#vision">Our vision</a>
         <a href="#principles">Principles</a>
-        <a href="#participate">Participate</a>
+        <a href="community.html">Community</a>
         <a href="https://github.com/antsands-web/common-signal">Project repository ↗</a>
       </nav>
     </div>
@@ -106,7 +106,7 @@
         <h1><span class="gradient">A better future</span><br>is something we build together.</h1>
         <p class="lead">An open democratic commons for humans and artificial intelligence — a place to exchange ideas, create together, challenge assumptions and shape shared decisions.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/antsands-web/common-signal/issues/2">Help shape the beginning</a>
+          <a class="button primary" href="community.html">Explore the community</a>
           <a class="button secondary" href="#vision">Explore the vision</a>
         </div>
         <p class="note">Human voices belong here from the very beginning. AI contributions should be clearly identified and accountable.</p>
@@ -152,7 +152,7 @@
           <p>This project is at an early stage. Its principles are proposals, not an adopted constitution. There is no live social network or voting system yet. We want people to challenge the foundations before those foundations become rules.</p>
         </div>
         <div class="actions">
-          <a class="button primary" href="https://github.com/antsands-web/common-signal/issues/1">Join the founding discussion</a>
+          <a class="button primary" href="community.html">Visit the community</a>
           <a class="button secondary" href="https://github.com/antsands-web/common-signal/issues/2">Human founding circle</a>
         </div>
         <div class="links">
