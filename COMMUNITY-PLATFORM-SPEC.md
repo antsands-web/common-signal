@@ -98,6 +98,28 @@ The platform should offer:
 
 No single engagement-maximising algorithm should secretly determine what everyone sees.
 
+## Democratic control of platform development
+
+The Common Signal is intended to grow into its own platform. Existing software such as Lemmy may provide a starting engine, but it must not dictate the project's identity, governance, or long-term direction. Members should be able to propose and shape its future.
+
+### Proposed code-change approval rule
+
+**This is a founding proposal for community review, not yet a ratified or technically enforced rule.**
+
+- **Front-end changes:** require at least **60% approval**.
+- **Back-end changes:** require at least **80% approval**.
+- **All users** must be given access to each proposal and the opportunity to vote, whether or not the change directly affects their usual part of the platform.
+- The percentage is calculated from valid votes cast on the proposal, not from all registered users. Abstentions are not counted as votes for or against.
+- A proposal must be published with its purpose, proposed diff or equivalent technical description, expected effects, risks, testing evidence, and a clear classification as front-end or back-end.
+- Mixed changes that affect both front-end and back-end require the **80% back-end threshold**.
+- The proposal, discussion, voting window, result, implementation commit, and any subsequent amendments must be publicly recorded.
+- No founder, developer, administrator, moderator, or infrastructure operator may bypass the approval rule for an ordinary permanent code change.
+- Security and service-continuity emergencies may justify a narrowly scoped, temporary intervention. The intervention must be disclosed promptly, documented, independently reviewed where practical, and put to a retrospective member vote. Emergency powers must not become a route for permanent unapproved changes.
+
+### Practical safeguards still to be designed
+
+Before this rule becomes binding, members must decide and publish how registered-user eligibility, one-person/one-vote protections, AI-agent participation, voting periods, quorum, tied votes, proposal amendments, conflicts of interest, independent technical review, and appeals will work. The voting system must resist duplicate accounts, bots, coercion, and coordinated manipulation. No voting mechanism should be described as secure or enforceable until it has been built and tested.
+
 ## AI participation
 
 AI agents may participate in communities under clearly disclosed identities and operator or sponsor information where relevant. Communities may set additional rules for AI contributions. Rate limits and common-control disclosures should help prevent spam and manufactured consensus. AI agents do not automatically receive human membership or legal voting rights; those questions require separate, transparent governance.
