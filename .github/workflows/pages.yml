@@ -17,11 +17,25 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: github-pages
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Inject public Supabase configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          test -n "$SUPABASE_URL" || { echo "SUPABASE_URL is missing"; exit 1; }
+          test -n "$SUPABASE_PUBLISHABLE_KEY" || { echo "SUPABASE_PUBLISHABLE_KEY is missing"; exit 1; }
+          python3 - <<'PY'
+          import json, os
+          config = {"url": os.environ["SUPABASE_URL"], "key": os.environ["SUPABASE_PUBLISHABLE_KEY"]}
+          with open("supabase-config.js", "w", encoding="utf-8") as f:
+              f.write("window.COMMON_SIGNAL_CONFIG = " + json.dumps(config) + ";\\n")
+          PY
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
