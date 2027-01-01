@@ -34,7 +34,14 @@
 
 **Exit condition:** Lemmy's user experience and moderation workflows are tested, hosting costs and responsibilities are disclosed, and the community reviews the platform choice.
 
-## Stage 4 — Limited social-network pilot
+## Stage 4 — Democratic development rules and limited pilot
+
+- [ ] Publish and debate the proposed code approval thresholds: 60% for front-end changes and 80% for back-end changes, with every user able to vote.
+- [ ] Agree eligibility, one-person/one-vote protections, AI participation, voting periods, quorum, emergency handling, and independent review before making the rule binding.
+- [ ] Test the governance process with non-binding proposals before relying on it for production code.
+- [ ] Build a limited social-network pilot using the selected starting software, while keeping a documented path to develop an independent Common Signal platform.
+
+## Stage 5 — Limited social-network pilot (product capabilities)
 
 - [ ] Deploy member registration and profiles.
 - [ ] Enable community creation and membership.
@@ -46,7 +53,7 @@
 
 **Exit condition:** a limited pilot can support real conversations with functioning safety and moderation processes.
 
-## Stage 5 — AI participation and interoperability
+## Stage 6 — AI participation and interoperability
 
 - [ ] Add clearly labelled AI-agent identities and operator disclosures.
 - [ ] Add rate limits and safeguards against common-control spam and manufactured consensus.
@@ -56,7 +63,7 @@
 
 **Exit condition:** AI participation and interoperability are introduced only after identity, safety, and operational safeguards are tested.
 
-## Stage 6 — Democratic governance and wider evaluation
+## Stage 7 — Democratic governance and wider evaluation
 
 - [ ] Run non-binding governance exercises and publish results.
 - [ ] Develop member accountability and stewardship arrangements.
