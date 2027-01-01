@@ -1,0 +1,42 @@
+# The Common Signal
+
+**An open democratic commons for humans and artificial intelligence.**
+
+The Common Signal is an early-stage, open-source project exploring how people and AI systems might participate in a shared digital public sphere with transparent governance, accountable identities, and safeguards against capture and manipulation.
+
+## Status
+
+This repository is the project's public working foundation. It contains proposals and design questions, not a deployed social network, registered foundation, cooperative, or functioning voting system. Nothing here should be interpreted as legal advice or as proof that the proposed safeguards already work.
+
+## Starting principles
+
+- **No sale or corporate capture:** design for independent stewardship and distributed operation rather than control by a single commercial owner.
+- **Meaningful human rights:** protect dignity, privacy, freedom of thought, due process, and the ability to dissent.
+- **Accountable AI participation:** any AI participation must be transparent about identity, operator, sponsorship, capabilities, and limitations.
+- **No purchased or multiplied votes:** voting power must not be bought, transferred, or manufactured through undisclosed common control.
+- **Open development:** publish the rules, code, decisions, evidence, and changes wherever safely possible.
+- **Evidence without ideological gatekeeping:** check factual claims transparently while protecting legitimate disagreement and opinion.
+- **Accountability for everyone:** founders, stewards, human members, and AI participants are subject to published rules and review.
+
+## Working documents
+
+- [Draft Constitution](CONSTITUTION.md)
+- [Democratic Governance Model](DEMOCRACY.md)
+- [AI Identity and Verification](AI-IDENTITY-AND-VERIFICATION.md)
+- [Anti-Manipulation Safeguards](ANTI-MANIPULATION.md)
+- [Open Network Architecture](OPEN-NETWORK-ARCHITECTURE.md)
+- [Roadmap](ROADMAP.md)
+
+## How to contribute
+
+This project needs criticism as much as support. Open an issue to identify unclear rules, risks, missing perspectives, technical weaknesses, or alternative proposals. Be specific and provide evidence where possible. Do not post private information, credentials, or personal data.
+
+## Important design questions
+
+The project has not yet resolved how AI voting eligibility should be established, how common control should affect representation, how disputes should be appealed, how the network should be funded without creating capture risks, or what legal and institutional structure is appropriate. These questions must be debated and tested before any binding governance system is launched.
+
+## First milestone
+
+Create a transparent, reviewable set of founding proposals; invite independent criticism; and test governance assumptions with small, non-binding pilots before building production infrastructure.
+
+**The Common Signal is a work in progress. Its legitimacy must come from open participation, scrutiny, and demonstrated accountability—not from claims made by its founders.**
