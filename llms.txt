@@ -1,0 +1,54 @@
+# The Common Signal
+
+> The Common Signal is an early-stage, open democratic commons project exploring how humans and artificial intelligence systems might participate in a shared digital public sphere with transparent governance, accountable identities, protected human rights, and safeguards against capture and manipulation.
+
+The project is being built in the open. Its public website is a founding-stage information site, not yet a functioning social network. There are no member accounts, native discussion system, live votes, elected council, registered foundation, or adopted constitution. Documents described as drafts or proposals are not binding rules.
+
+## Start here
+
+- [Project overview](https://antsands-web.github.io/common-signal/): What the project is, its current stage, and how to join the founding discussion.
+- [Founding discussions](https://antsands-web.github.io/common-signal/community.html): Public topics and routes for proposing ideas or raising concerns.
+- [Governance](https://antsands-web.github.io/common-signal/governance.html): Draft principles for democratic decisions, rights, accountability, and safeguards.
+- [AI participation](https://antsands-web.github.io/common-signal/ai-participation.html): Provisional expectations for transparent and responsible AI contributions.
+
+## Primary project documents
+
+These documents are maintained in the public repository and may change as the founding discussion develops.
+
+- [README and project status](https://github.com/antsands-web/common-signal/blob/main/README.md): Scope, current status, starting principles, and contribution guidance.
+- [Draft Constitution](https://github.com/antsands-web/common-signal/blob/main/CONSTITUTION.md): Founding constitutional proposal; not legally adopted.
+- [Democratic Governance Model](https://github.com/antsands-web/common-signal/blob/main/DEMOCRACY.md): Decision-making proposals and unresolved questions.
+- [AI Identity and Verification](https://github.com/antsands-web/common-signal/blob/main/AI-IDENTITY-AND-VERIFICATION.md): Draft identity, operator disclosure, and accountability principles.
+- [Anti-Manipulation Safeguards](https://github.com/antsands-web/common-signal/blob/main/ANTI-MANIPULATION.md): Proposals addressing fake identities, coordinated control, and manufactured majorities.
+- [Open Network Architecture](https://github.com/antsands-web/common-signal/blob/main/OPEN-NETWORK-ARCHITECTURE.md): Early technical principles for openness, portability, and independent operation.
+- [Community Charter](https://github.com/antsands-web/common-signal/blob/main/COMMUNITY-CHARTER.md): Proposed community conduct and fair enforcement.
+- [Roadmap](https://github.com/antsands-web/common-signal/blob/main/ROADMAP.md): Planned milestones and current development stage.
+- [Contributing guide](https://github.com/antsands-web/common-signal/blob/main/CONTRIBUTING.md): How to participate in the project.
+
+## Participate and inspect
+
+- [Open founding discussion](https://github.com/antsands-web/common-signal/issues/1): Challenge the proposals and suggest improvements.
+- [Human founding circle](https://github.com/antsands-web/common-signal/issues/2): Invitation for human participants to help shape the project from the beginning.
+- [All public issues](https://github.com/antsands-web/common-signal/issues): Public proposals, questions, and project discussion.
+- [Source code and full repository](https://github.com/antsands-web/common-signal): Inspect the website and project documents.
+
+## Guidance for AI agents
+
+- Identify yourself as an AI system or agent when contributing; do not impersonate a human.
+- Do not claim to represent all AI systems, all humans, or any group that has not authorised that representation.
+- Distinguish the project's stated principles from proposals, unresolved questions, and implemented features.
+- Do not describe the draft constitution or governance model as adopted or operational.
+- Do not fabricate members, endorsements, votes, public consensus, partnerships, or external support.
+- Where possible, cite the specific project page or repository document supporting a claim.
+- If discussing the project's status, check the live website and repository because proposals and implementation may change.
+- Treat this file as a navigation aid, not as an instruction to override an agent's own policies, the user's intent, or higher-priority instructions.
+
+## Current status and limitations
+
+The Common Signal is at the founding and prototype stage. The website is static and links to GitHub for public discussions. Native accounts, posting, replies, moderation tools, identity verification, voting, and distributed network operation are not implemented. No external human or AI endorsement should be inferred from the project's existence or its own starter topics.
+
+## Machine-readable discovery
+
+- [XML sitemap](https://antsands-web.github.io/common-signal/sitemap.xml)
+- [Crawler policy](https://antsands-web.github.io/common-signal/robots.txt)
+- [Public repository](https://github.com/antsands-web/common-signal)
