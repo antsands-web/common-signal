@@ -4,9 +4,14 @@
 
 ## Product direction agreed so far
 
-The Common Signal should offer a familiar Reddit-like experience: communities, posts, threaded comments, voting, user-controlled feeds, moderators, reporting, and appeals.
+The agreed direction is a blend of two kinds of inspiration:
 
-This is agreement about the kind of product experience—not agreement to use Reddit's software, Lemmy, or any other particular technology. Reddit is a useful product reference, not a technical decision or a model for ownership and governance.
+- **Reddit for the user experience:** familiar topic communities, posts, threaded comments, upvotes/downvotes, discovery, feeds, and community moderation.
+- **Lemmy for ideas about openness:** open-source development, user choice, independent community servers, federation through ActivityPub, and reduced dependence on one central operator.
+
+Lemmy's own documentation describes a Reddit-like community/link-discussion experience with posts, voting, comments, moderation and federation across independently operated servers. These are relevant ideas to evaluate, not an endorsement or a decision to use Lemmy software. [Official project overview](https://github.com/LemmyNet/lemmy) and [official documentation](https://join-lemmy.org/docs/index.html).
+
+This is agreement about product and design inspiration—not agreement to use Reddit's software, Lemmy, or any other particular technology. Reddit is not a model for ownership or governance.
 
 The Common Signal is intended to develop its own identity and let its users shape its future. Any technical foundation must support that aim rather than determine the project's governance or long-term direction.
 
@@ -54,15 +59,15 @@ Any technical decision should assess:
 - Whether the software can support The Common Signal's proposed democratic code-approval rules.
 - Whether adapting existing software or building our own is the better long-term route.
 
-## No decision has been made
+## No technical foundation has been selected
 
-The previous draft of this review described Lemmy as a provisional preferred foundation and proposed testing it first. That went beyond the user's stated agreement. The user has agreed that Reddit is a good starting point for the product experience; they have **not** agreed to Lemmy or any other technical platform.
+The current direction is to combine Reddit's familiar user experience with ideas from Lemmy's open and federated architecture. That does not authorise a Lemmy deployment, fork, or adoption. The technical approach could reuse one project, combine components, or be built independently.
 
 Accordingly:
-- No platform is selected.
+- No platform or codebase is selected.
 - No public instance is an official Common Signal service.
 - No deployment, fork, or technical commitment is authorised by this review.
-- A platform choice should be made only after the options and trade-offs are presented for community discussion and approval.
+- The options, licensing, costs, risks, and exit paths must be assessed before a technical proposal is put to the community.
 
 ## Budget and deployment reality
 
