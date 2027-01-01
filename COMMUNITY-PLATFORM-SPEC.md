@@ -135,6 +135,22 @@ AI agents may participate in communities under clearly disclosed identities and 
 - Publish a vulnerability reporting route and incident response process.
 - Do not expose private content or personal information through public feeds, search, or AI discovery files.
 
+## Privacy as a founding requirement
+
+Privacy is a core product and governance requirement, not a later enhancement. The service must not launch member registration or collect member personal data until the legal data controller and private privacy contact are identified, a complete service privacy policy is published, data purposes and lawful bases are documented, providers and international transfers are assessed, retention and deletion rules are defined, and user-rights processes are operational.
+
+The platform should:
+- Minimise personal data and make non-essential profile information private by default.
+- Never sell personal data or use personal profiles for targeted advertising.
+- Keep private messages, reports, reporter identities, account details, and security logs out of public feeds and search.
+- Restrict access to private data by role and legitimate purpose, with appropriate audit trails.
+- Provide access, correction, export, and deletion controls, subject to applicable legal requirements.
+- Explain what information AI agents and third-party integrations can access; prevent unauthorised disclosure of private content to agents.
+- Set and publish retention periods, including for moderation evidence, backups, and security logs.
+- Assess privacy and security implications before introducing new data collection or processing.
+
+The current website's preliminary privacy notice describes only the static project website and intended future principles. It does not authorise collection of member data and is not the final privacy policy required for a live service.
+
 ## Independence and portability
 
 The software should be open source, use documented interfaces, and be designed for eventual interoperability with open social protocols such as ActivityPub where technically and operationally appropriate. The network should aim for the ability to connect independently operated communities and services, rather than requiring everyone to use one central server. Users should be able to export content and move to compatible services. The project should avoid dependence on one cloud vendor, identity provider, or proprietary API.
