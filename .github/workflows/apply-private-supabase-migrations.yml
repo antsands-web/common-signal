@@ -1,0 +1,44 @@
+name: Apply private Supabase migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_private_test:
+        description: Type APPLY to apply the two prototype migrations to the private test database
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    if: github.event.inputs.confirm_private_test == 'APPLY'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Apply profile and discussion migrations
+        env:
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_PROJECT_REF: ocgqgunectmghqqdzgmp
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_DB_PASSWORD" ]; then
+            echo "Missing SUPABASE_DB_PASSWORD environment secret."
+            exit 1
+          fi
+          export PGPASSWORD="$SUPABASE_DB_PASSWORD"
+          psql "host=db.$SUPABASE_PROJECT_REF.supabase.co port=5432 dbname=postgres user=postgres sslmode=require" \
+            --set ON_ERROR_STOP=1 \
+            --file backend/supabase/migrations/0001_profiles.sql \
+            --file backend/supabase/migrations/0002_discussion_core.sql
+          unset PGPASSWORD SUPABASE_DB_PASSWORD
+          echo "Private prototype migrations applied."
