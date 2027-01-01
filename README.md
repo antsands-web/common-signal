@@ -20,13 +20,13 @@ This repository is the project's public working foundation. It contains proposal
 
 ## Technical platform review
 
-- [Open-source platform comparison](TECHNICAL-PLATFORM-REVIEW.md): initial comparison of Lemmy, PieFed, Discourse, and NodeBB, with a provisional recommendation to test Lemmy first.
+- [Open-source platform comparison](TECHNICAL-PLATFORM-REVIEW.md): initial comparison of Lemmy, PieFed, Discourse, and NodeBB, with a provisional recommendation to test Lemmy first as a starting engine, not a permanent blueprint.
 
 ## Intended social-network experience
 
 The intended product is a Reddit-style, community-led social network: members create and join communities, publish posts, comment, vote, control their feeds, and report content. Community moderators enforce local rules within a shared safety baseline, with transparent actions and appeals. These are product goals, not features currently deployed.
 
-See the [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md) for the full proposal.
+See the [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md) for the full proposal, including the proposed democratic code-approval thresholds: 60% for front-end changes and 80% for back-end changes. All users would be able to vote; the rule is not yet ratified or implemented.
 
 ## Working documents
 
