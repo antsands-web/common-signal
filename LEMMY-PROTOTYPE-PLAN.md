@@ -93,3 +93,54 @@ Only after this report should the project consider a community proposal to adopt
 Lemmy is the leading candidate for a controlled evaluation because its core community model and federation fit the product direction. It is not yet approved as the production foundation. Its default administrator hierarchy does not itself satisfy democratic ownership or member governance, and its security release history means ongoing patching and operational responsibility are essential.
 
 **No production server has been created. No member accounts or real user data should be entered into a prototype.**
+
+
+## Findings from the first documentation comparison — 1 January 2027
+
+### Lemmy
+
+**Strengths confirmed in official documentation**
+- Close match for communities, text/link/image posts, threaded comments, full up/down vote scores, feeds, notifications and moderation.
+- Public moderation logs and separate community moderator / instance administrator roles.
+- Supports federation with other ActivityPub services.
+- Official project lists Android-compatible clients, including Voyager and Blorp, alongside its web interface.
+- Official administration guide supports Docker and Ansible deployment.
+
+**Limitations / risks**
+- Its moderation documentation describes instance-specific rules and no single platform-wide moderation policy across the fediverse.
+- The admin/mod hierarchy gives administrators substantial power; member democracy and independent appeals are not supplied as a complete governance system.
+- Federation and remote content introduce operational and security responsibilities.
+- The official 150 MB RAM statement refers to the Lemmy application in a default Docker installation, not the complete production stack.
+
+Sources: https://join-lemmy.org/docs/index.html ; https://join-lemmy.org/docs/users/04-moderation.html ; https://join-lemmy.org/docs/administration/administration.html ; https://join-lemmy.org/apps/
+
+### PieFed
+
+**Strengths claimed in its official feature documentation**
+- Reddit-style communities, feeds, polls, events, wikis, flairs, reactions and keyword filters.
+- Moderation-focused features including stronger instance blocking, image-hash blocking, bot filtering, domain blocking and additional admin/mod tools.
+- Voting privacy options and a low-bandwidth mode.
+- A Progressive Web App installable from a phone browser, as well as a list of third-party mobile clients.
+
+**Limitations / risks**
+- Its own installation guide specifies 2 CPU cores, 4 GB RAM and 40 GB storage as minimum server requirements, with a recommendation to double CPU and RAM for more than 10 users. This is the project's own guidance, not an independent benchmark.
+- Its feature list is published by the project itself and should be validated in a real test rather than treated as independent comparative proof.
+- Democratic governance, cooperative ownership and independent appeals still require separate Common Signal work.
+
+Sources: https://join.piefed.social/features/ ; https://join.piefed.social/docs/installation/ ; https://join.piefed.social/docs/piefed-mobile/
+
+### Updated view
+
+Lemmy remains the first candidate to inspect because its core model and ecosystem are established and its official project lists Android clients. PieFed is a serious alternative, not merely a fallback: its documented moderation, low-bandwidth and PWA features may be particularly useful for a phone-first community.
+
+**No reliable winner can be declared from documentation alone.** The next comparison must include actual Android browser/client use and moderator/admin workflows on demo instances, without signing up or submitting personal information.
+
+### Hosting feasibility — important result
+
+A full Lemmy instance needs more than the small Lemmy application process: database, image/media handling, reverse proxy, persistent storage, backups, mail delivery and monitoring. Federation can increase database and media storage.
+
+A generic free Docker web service is not enough by itself. For example, Render's current free web services spin down after inactivity, and its free Postgres expires after 30 days; persistent disks and continuously running workers require paid compute. That makes it unsuitable as the basis for a dependable Common Signal production instance. This is a provider-specific example, not a recommendation to use Render.
+
+Source: https://render.com/hosting/docker
+
+**Hosting decision:** do not deploy Lemmy or PieFed to a free ephemeral service and call it a real community platform. No currently verified, sustainable, zero-cost production hosting solution has been identified. For now, keep the evaluation to public demos, official docs and local/disposable experiments only if an appropriate environment can be provided without payment or real member data.
