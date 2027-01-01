@@ -104,13 +104,16 @@ Score candidates against the same tests, not marketing claims:
 ## Alternatives to keep under review
 
 The current shortlist should include:
-- **PieFed and Lemmy:** closest existing community-first products to the intended Reddit-like experience; evaluate whether adapting either is faster and safer than building.
-- **Bonfire:** modular, federated social platform built with Elixir/Phoenix and PostgreSQL; investigate its extensions, maturity, moderation, mobile experience and operational complexity.
-- **CommonPub:** newer ActivityPub-oriented community toolkit using PostgreSQL and a modular TypeScript/Nuxt stack; investigate project maturity, governance/admin defaults, feature fit and maintenance before considering it.
+- **Bonfire:** high-priority candidate because its documented approach includes modular community spaces, configurable roles, reporting/moderation, restricted federation, data export/import and identity migration. Confirm the exact stable release and maturity of the required extensions; do not assume every feature is production-ready.
+- **Lemmy:** principal Reddit-like community engine comparison, with established posts, comments, voting and federation; democratic ownership and independent appeals require additional work.
+- **Discourse:** mature self-hosted discussion platform with PostgreSQL, REST API, moderation and export; assess whether its forum-oriented model can support the desired Signals and voting experience without excessive customisation.
+- **PieFed:** promising visual and low-bandwidth experience, but its own roadmap currently says it is pre-release and not production-ready. Monitor until a production release is declared and verified.
+- **NodeBB:** secondary forum alternative; verify current ActivityPub, moderation and migration capabilities.
+- **CommonPub:** exploratory ActivityPub community toolkit; verify release maturity, maintainers, security and production deployment before investing in it.
 - **A custom Common Signal application:** only if existing projects cannot meet core governance, UX or privacy requirements without costly modification.
 - **Backend building blocks such as Supabase, Appwrite or Nhost:** possible development accelerators, not assumed permanent foundations. Keep the application API and data model portable.
 
-These candidates are not endorsed or selected. A new alternative should be considered whenever it materially improves user safety, autonomy, accessibility, maintainability, cost or community control.
+Use the evidence-based [Platform Evaluation Scorecard](PLATFORM-EVALUATION-SCORECARD.md) to compare candidates with the same test script. These candidates are not endorsed or selected. A new alternative should be considered whenever it materially improves user safety, autonomy, accessibility, maintainability, cost or community control.
 
 ## Current status
 
