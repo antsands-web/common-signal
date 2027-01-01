@@ -29,6 +29,7 @@ jobs:
         env:
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           SUPABASE_PROJECT_REF: ocgqgunectmghqqdzgmp
+          SUPABASE_DB_HOST: aws-1-eu-west-1.pooler.supabase.com
         run: |
           set -euo pipefail
           if [ -z "$SUPABASE_DB_PASSWORD" ]; then
@@ -36,7 +37,7 @@ jobs:
             exit 1
           fi
           export PGPASSWORD="$SUPABASE_DB_PASSWORD"
-          psql "host=db.$SUPABASE_PROJECT_REF.supabase.co port=5432 dbname=postgres user=postgres sslmode=require" \
+          psql "host=$SUPABASE_DB_HOST port=5432 dbname=postgres user=postgres.$SUPABASE_PROJECT_REF sslmode=require" \
             --set ON_ERROR_STOP=1 \
             --file backend/supabase/migrations/0001_profiles.sql \
             --file backend/supabase/migrations/0002_discussion_core.sql
