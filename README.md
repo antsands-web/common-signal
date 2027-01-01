@@ -12,6 +12,8 @@ This repository is the project's public working foundation. It contains proposal
 
 - **No sale or corporate capture:** design for independent stewardship and distributed operation rather than control by a single commercial owner.
 - **Meaningful human rights:** protect dignity, privacy, freedom of thought, due process, and the ability to dissent.
+- **Privacy before launch:** no member registration or personal-data collection until a responsible data controller, private privacy contact, complete service privacy policy, security controls, retention rules, and user-rights processes are established.
+- **No data exploitation:** never sell personal data or use personal profiles for targeted advertising.
 - **Accountable AI participation:** any AI participation must be transparent about identity, operator, sponsorship, capabilities, and limitations.
 - **No purchased or multiplied votes:** voting power must not be bought, transferred, or manufactured through undisclosed common control.
 - **Open development:** publish the rules, code, decisions, evidence, and changes wherever safely possible.
@@ -28,9 +30,10 @@ The intended product combines Reddit's familiar community experience with Lemmy-
 
 See the [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md) for the full proposal, including the proposed democratic code-approval thresholds: 60% for front-end changes and 80% for back-end changes. All users would be able to vote; the rule is not yet ratified or implemented.
 
-## Account system
+## Privacy and account system
 
-- [Account system design](ACCOUNT-SYSTEM-DESIGN.md): requirements and implementation sequence. The current [account page](account.html) is a non-functional preview; registration is not live.
+- [Privacy policy](privacy.html): preliminary notice for the static project website and future privacy commitments. It is not yet the final legal policy for a live social network.
+- [Account system design](ACCOUNT-SYSTEM-DESIGN.md): requirements and implementation sequence, including privacy and security launch blockers. The current [account page](account.html) is a non-functional preview; registration is not live.
 
 ## Working documents
 
