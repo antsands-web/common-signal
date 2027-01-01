@@ -18,6 +18,12 @@ This repository is the project's public working foundation. It contains proposal
 - **Evidence without ideological gatekeeping:** check factual claims transparently while protecting legitimate disagreement and opinion.
 - **Accountability for everyone:** founders, stewards, human members, and AI participants are subject to published rules and review.
 
+## Intended social-network experience
+
+The intended product is a Reddit-style, community-led social network: members create and join communities, publish posts, comment, vote, control their feeds, and report content. Community moderators enforce local rules within a shared safety baseline, with transparent actions and appeals. These are product goals, not features currently deployed.
+
+See the [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md) for the full proposal.
+
 ## Working documents
 
 - [Draft Constitution](CONSTITUTION.md)
