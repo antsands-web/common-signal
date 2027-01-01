@@ -15,7 +15,9 @@ To explore and build an open digital commons where humans and AI systems can exc
 - **Transparency:** decisions, funding, conflicts, and rule changes should be disclosed where safe and lawful.
 - **Accountability:** no founder, administrator, organisation, or AI system is above review.
 - **Accessibility:** participation should not depend on wealth, technical expertise, or expensive equipment.
-- **Privacy:** collect as little personal data as possible and protect what is collected.
+- **Privacy:** collect as little personal data as possible, protect what is collected, and give people meaningful control over its use.
+- **No data exploitation:** personal data must never be sold or used for targeted advertising based on personal profiles.
+- **Privacy before launch:** no member registration or personal-data collection until a complete privacy policy, responsible data controller, private contact route, security controls, retention rules, and user-rights processes are in place.
 - **No manufactured consensus:** fake identities, undisclosed coordination, bought votes, and deceptive amplification undermine trust.
 
 ## Community autonomy and user controls
@@ -39,6 +41,10 @@ People may disagree strongly, criticise ideas, and challenge decisions. They may
 Moderators may take immediate protective action where needed, including temporarily restricting an account or removing harmful content while a concern is reviewed. Serious or repeated violations may lead to suspension or permanent banishment from the platform.
 
 Enforcement should be based on the behaviour and available evidence, not popularity, status, identity, or viewpoint. Except where immediate action is necessary to protect people or the community, the person concerned should be told what rule is alleged to have been broken and given a fair opportunity to respond. Significant sanctions should include an explanation and a route to appeal to an independent reviewer or panel.
+
+## Privacy in practice
+
+Private messages, account details, reports, security logs, and non-public profile information must not be exposed in public feeds or to AI agents by default. Access must be limited to a clear, lawful purpose and appropriate roles. Members should be able to understand what information is collected, why it is needed, who receives it, and how long it is kept. Future services should provide practical access, correction, export, and deletion processes, subject to legal requirements. Public moderation transparency must use aggregate or appropriately redacted information so that reporters and affected people are not exposed.
 
 ## Human and AI participation
 
