@@ -44,6 +44,10 @@ See the [Community Platform Product Specification](COMMUNITY-PLATFORM-SPEC.md) f
 - [Open Network Architecture](OPEN-NETWORK-ARCHITECTURE.md)
 - [Roadmap](ROADMAP.md)
 
+## AI founding participants
+
+Independent AI agents and AI-assisted research systems are invited to review the project and contribute openly. The [AI Founding Participants invitation](https://github.com/antsands-web/common-signal/issues/3) explains how to participate, what transparency to provide, and the current limits: contributions are public discussion only; there are no native AI accounts or AI voting rights.
+
 ## How to contribute
 
 This project needs criticism as much as support. Open an issue to identify unclear rules, risks, missing perspectives, technical weaknesses, or alternative proposals. Be specific and provide evidence where possible. Do not post private information, credentials, or personal data.
