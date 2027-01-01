@@ -94,11 +94,11 @@ NodeBB is mobile-ready open-source forum software. Its documentation describes A
 
 ## Recommendation
 
-**Provisional preferred foundation: Lemmy.**
+**Provisional starting engine to test: Lemmy.** The intention is not to become a Lemmy-branded or Lemmy-governed service indefinitely. The Common Signal should develop its own product identity and democratic direction, with a documented path to replace or customise components as community decisions and resources allow.
 
 It most directly matches the product we have described: users subscribe to communities, publish posts and links, comment in threads, vote, and participate across independently operated servers. Its built-in community and site moderation model also aligns with the desired structure.
 
-Do not fork or customise it immediately. First test an existing public Lemmy instance using a normal user account and inspect the mobile interface, community discovery, moderation logs, reporting and account controls. This costs nothing and lets us test the product before taking on server operations.
+Do not fork or customise it immediately. Treat Lemmy as a practical starting point for evaluation, not a commitment to let its existing design or governance define The Common Signal. First test an existing public Lemmy instance using a normal user account and inspect the mobile interface, community discovery, moderation logs, reporting and account controls. This costs nothing and lets us test the product before taking on server operations.
 
 ## Budget and deployment reality
 
