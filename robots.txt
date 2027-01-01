@@ -1,0 +1,30 @@
+# Public project information is intended to be discoverable.
+User-agent: *
+Allow: /
+
+# Explicitly permit major search and AI discovery crawlers.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://antsands-web.github.io/common-signal/sitemap.xml
