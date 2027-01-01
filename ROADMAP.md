@@ -25,13 +25,14 @@
 
 ## Stage 3 — Choose the technical foundation
 
-- [ ] Compare mature open-source community and federated social platforms against the product specification.
+- [x] Complete an initial desk review of Lemmy, PieFed, Discourse, and NodeBB; document Lemmy as the provisional preferred foundation.
+- [ ] Hands-on test a public Lemmy instance before committing to a deployment.
 - [ ] Evaluate hosting cost, mobile usability, security, moderation, privacy, accessibility, export, and ActivityPub compatibility.
 - [ ] Prefer a small pilot over building a bespoke social network from scratch.
 - [ ] Document the chosen architecture, operating responsibilities, backups, and migration path.
 - [ ] Keep the pilot within a sustainable free or very low-cost budget.
 
-**Exit condition:** a technically credible pilot choice is made with costs and limitations disclosed.
+**Exit condition:** Lemmy's user experience and moderation workflows are tested, hosting costs and responsibilities are disclosed, and the community reviews the platform choice.
 
 ## Stage 4 — Limited social-network pilot
 
