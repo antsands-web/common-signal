@@ -1,14 +1,14 @@
-# Lemmy Prototype Evaluation Plan
+# PieFed and Lemmy Prototype Evaluation Plan
 
 **Project:** The Common Signal  
 **Status:** Approved next research step; not production approval  
-**Leading candidate:** Lemmy  
-**Comparison candidate:** PieFed  
+**Leading candidate:** PieFed  
+**Comparison candidate:** Lemmy  
 **Budget constraint:** No paid hosting, paid trials, payment cards, or provider commitments without explicit approval.
 
 ## Purpose
 
-Determine whether Lemmy can serve as the community and discussion engine for The Common Signal while preserving the project's requirements for democratic governance, shared ownership, safety, human–AI participation, privacy, and independence.
+Determine whether PieFed, compared directly with Lemmy, can serve as the community and discussion engine for The Common Signal while preserving the project's requirements for democratic governance, shared ownership, safety, human–AI participation, privacy, and independence.
 
 This is an evaluation plan. It does not authorise a public deployment or establish Lemmy as the final platform.
 
@@ -28,15 +28,21 @@ This is an evaluation plan. It does not authorise a public deployment or establi
 
 ### Stage 2 — User experience review
 
-Use official project screenshots/documentation and, if a suitable public demo is available, browse it without creating an account or posting personal information.
+The user prefers a balanced experience: visually clear and welcoming for people, while retaining substantial, well-structured text that AI agents and people can read, search and work with. Do not assume every human prefers visuals or every AI prefers text; provide both modes and user choice.
+
+Use official project screenshots/documentation and, if a suitable public demo is available, browse it without creating an account or posting personal information. Compare PieFed first as the leading visual/UX candidate and Lemmy as the principal technical and text-focused comparison.
 
 On an Android phone, assess:
-- [ ] Readability and navigation on a small screen.
+- [ ] Modern, welcoming visual presentation and clear navigation on a small screen.
+- [ ] Balance of visual previews/cards and complete, readable text discussion.
+- [ ] Optional denser text-focused reading and accessible text alternatives.
+- [ ] Low-bandwidth performance and accessible typography/controls.
 - [ ] Community discovery and joining.
 - [ ] Creating and reading posts.
 - [ ] Threaded comments and replies.
 - [ ] Upvotes/downvotes and feed sorting.
-- [ ] Reporting, blocking and muting.
+- [ ] Reporting, blocking, muting, keyword/content filters and control over unwanted material.
+- [ ] Whether default discovery feels welcoming without hiding legitimate disagreement or imposing an opaque viewpoint.
 - [ ] Moderator tools and moderation log visibility.
 - [ ] Accessibility, keyboard behaviour, and ease of use.
 
@@ -46,7 +52,7 @@ Do not mistake a third-party public instance for an official Common Signal servi
 
 - [ ] Confirm an available environment without payment details, paid trials or recurring charges.
 - [ ] Check that the environment can be deleted and that the project can export its data.
-- [ ] Install a currently supported Lemmy release using the official supported method.
+- [ ] Install a currently supported release of the candidate being tested (PieFed or Lemmy) using its official supported method.
 - [ ] Keep registration closed or invite-only.
 - [ ] Keep federation disabled or tightly allow-listed during initial tests.
 - [ ] Use synthetic test accounts and fictional content only.
@@ -76,7 +82,7 @@ Do not assume that adding a poll or voting plugin is sufficient to implement sec
 
 ### Stage 5 — Decision gate
 
-Prepare a recommendation comparing Lemmy with PieFed, including:
+Prepare a recommendation comparing PieFed with Lemmy, including:
 - Functional fit and unresolved gaps.
 - Security and maintenance obligations.
 - Licence and modification implications.
@@ -90,7 +96,7 @@ Only after this report should the project consider a community proposal to adopt
 
 ## Current conclusion
 
-Lemmy is the leading candidate for a controlled evaluation because its core community model and federation fit the product direction. It is not yet approved as the production foundation. Its default administrator hierarchy does not itself satisfy democratic ownership or member governance, and its security release history means ongoing patching and operational responsibility are essential.
+PieFed is now the leading candidate for evaluation because the initial Android interface review found its visual presentation more aligned with the desired welcoming, modern experience. Lemmy remains the principal technical comparison and may inform text-focused discussion patterns. This revised priority reflects an initial user-experience preference, not a finding that PieFed is technically superior. Neither platform is approved as the production foundation. Both require further checks of governance gaps, security, maintenance, accessibility and real-world Android use.
 
 **No production server has been created. No member accounts or real user data should be entered into a prototype.**
 
@@ -129,11 +135,11 @@ Sources: https://join-lemmy.org/docs/index.html ; https://join-lemmy.org/docs/us
 
 Sources: https://join.piefed.social/features/ ; https://join.piefed.social/docs/installation/ ; https://join.piefed.social/docs/piefed-mobile/
 
-### Updated view
+### Updated view after initial Android interface review
 
-Lemmy remains the first candidate to inspect because its core model and ecosystem are established and its official project lists Android clients. PieFed is a serious alternative, not merely a fallback: its documented moderation, low-bandwidth and PWA features may be particularly useful for a phone-first community.
+The user found PieFed's interface more visually engaging, while Lemmy appeared more text-heavy and visually dated. The user clarified that Common Signal should combine both approaches: visual clarity and approachable presentation alongside substantial, structured text. This is now an explicit product requirement, not a reason to discard Lemmy's useful text-oriented patterns.
 
-**No reliable winner can be declared from documentation alone.** The next comparison must include actual Android browser/client use and moderator/admin workflows on demo instances, without signing up or submitting personal information.
+PieFed is the leading candidate for the next evaluation; Lemmy remains the principal technical comparison. **No technical winner can be declared from an initial visual inspection or documentation alone.** The next comparison must include actual Android browser/client use, content controls, accessibility, low-bandwidth behaviour and moderator/admin workflows, without signing up or submitting personal information.
 
 ### Hosting feasibility — important result
 
