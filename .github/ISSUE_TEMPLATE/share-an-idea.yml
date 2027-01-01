@@ -1,0 +1,44 @@
+name: Share an idea
+description: Suggest an improvement or new direction for The Common Signal.
+title: "[Idea] "
+labels: ["community idea"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for contributing. Please keep it constructive and do not include private or sensitive personal information."
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like to see changed, added or explored?
+      placeholder: Describe your idea…
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter?
+      placeholder: Who could benefit, and how?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Topic
+      options:
+        - Community and participation
+        - Governance and democracy
+        - Safety and moderation
+        - AI participation
+        - Technology and privacy
+        - Accessibility
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Community standards
+      options:
+        - label: I have read the provisional Community Charter and will keep this contribution respectful.
+          required: true
