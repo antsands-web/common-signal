@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_private_test:
-        description: Type APPLY to apply the two prototype migrations to the private test database
+        description: Type APPLY to apply the pending private test database migrations
         required: true
         type: string
 
@@ -25,7 +25,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes postgresql-client
 
-      - name: Apply profile and discussion migrations
+      - name: Apply profile, discussion and auth trigger migrations
         env:
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           SUPABASE_PROJECT_REF: ocgqgunectmghqqdzgmp
@@ -40,6 +40,7 @@ jobs:
           psql "host=$SUPABASE_DB_HOST port=5432 dbname=postgres user=postgres.$SUPABASE_PROJECT_REF sslmode=require" \
             --set ON_ERROR_STOP=1 \
             --file backend/supabase/migrations/0001_profiles.sql \
-            --file backend/supabase/migrations/0002_discussion_core.sql
+            --file backend/supabase/migrations/0002_discussion_core.sql \\
+            --file backend/supabase/migrations/0003_auth_profile_trigger.sql
           unset PGPASSWORD SUPABASE_DB_PASSWORD
           echo "Private prototype migrations applied."
