@@ -97,3 +97,17 @@ Public registration requires a separate go/no-go review confirming:
 - PocketBase documentation and production-readiness note: https://pocketbase.io/docs/
 
 Pricing and free-tier limits change. Recheck them before provisioning or launch.
+
+
+## Additional open-source platform alternatives to keep under review
+
+The initial comparison focused on backend-as-a-service products and PocketBase. That is not enough to decide the social-network foundation. Keep these additional projects in the evaluation:
+
+- **Bonfire** — modular, federated social platform built with Elixir/Phoenix and PostgreSQL. It may offer reusable community and social building blocks. Review extension maturity, Android UX, moderation and operational complexity before considering adoption. Project information: https://bonfirenetworks.org/ and https://github.com/bonfire-networks/bonfire-app
+- **CommonPub** — newer ActivityPub-oriented community toolkit using PostgreSQL and a modular TypeScript/Nuxt stack. Its feature set is broader than a Reddit-style forum, so test how much is usable without adopting unrelated complexity. Review project maturity, governance/admin defaults and maintenance carefully. Project: https://github.com/commonpub/commonpub
+- **PieFed and Lemmy** — remain the closest community-first candidates for a Reddit-like product experience. Compare actual Android use, moderator workflows, federation controls, export/backup and governance gaps rather than choosing by appearance alone.
+- **Custom application** — keep as a fallback only if adapting existing software cannot meet the project's essential privacy, democratic-control, UX or portability requirements.
+
+These are research candidates, not endorsements. A promising repository or feature list is not proof of production readiness. Check release history, security advisories, maintainers, licence, migration/backup procedures and live moderator workflows before any deployment.
+
+The separate [backend-neutral architecture blueprint](BACKEND-NEUTRAL-ARCHITECTURE.md) defines a portable data model and API boundary so that the project can compare these options without becoming locked to one provider.
