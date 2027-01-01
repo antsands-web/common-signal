@@ -34,7 +34,7 @@ jobs:
           import json, os
           config = {"url": os.environ["SUPABASE_URL"], "key": os.environ["SUPABASE_PUBLISHABLE_KEY"]}
           with open("supabase-config.js", "w", encoding="utf-8") as f:
-              f.write("window.COMMON_SIGNAL_CONFIG = " + json.dumps(config) + ";\\n")
+              f.write("window.COMMON_SIGNAL_CONFIG = " + json.dumps(config) + ";\n")
           PY
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
