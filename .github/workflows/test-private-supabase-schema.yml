@@ -1,0 +1,53 @@
+name: Test private Supabase schema
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Verify prototype tables and row-level security
+        env:
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_DB_HOST: aws-1-eu-west-1.pooler.supabase.com
+          SUPABASE_PROJECT_REF: ocgqgunectmghqqdzgmp
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_PASSWORD" || { echo "Missing database password secret"; exit 1; }
+          export PGPASSWORD="$SUPABASE_DB_PASSWORD"
+          psql "host=$SUPABASE_DB_HOST port=5432 dbname=postgres user=postgres.$SUPABASE_PROJECT_REF sslmode=require" \
+            --set ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare
+            t text;
+            expected text[] := array['profiles','signals','posts','comments','post_votes','saved_posts','content_reports'];
+          begin
+            foreach t in array expected loop
+              if to_regclass('public.' || t) is null then
+                raise exception 'Missing expected table: %', t;
+              end if;
+            end loop;
+            if (select count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace
+                where n.nspname='public' and c.relname = any(expected) and c.relrowsecurity) <> 7 then
+              raise exception 'RLS is not enabled on every expected table';
+            end if;
+            if not exists (select 1 from pg_policies where schemaname='public' and tablename='profiles' and policyname='Members can read their own profile' and qual like '%auth.uid()%') then
+              raise exception 'Expected own-profile read policy is missing';
+            end if;
+            if not exists (select 1 from pg_policies where schemaname='public' and tablename='content_reports' and policyname='Members read own reports') then
+              raise exception 'Expected private report read policy is missing';
+            end if;
+          end $$;
+          select 'Schema audit passed: 7 expected tables exist and RLS is enabled on all 7.' as result;
+          SQL
+          unset PGPASSWORD SUPABASE_DB_PASSWORD
