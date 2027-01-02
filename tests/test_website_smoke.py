@@ -194,6 +194,20 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("aster_processed_messages", function)
         self.assertNotIn("openai_aster", page)
 
+    def test_aster_workshop_and_structured_proposals(self):
+        page = self.read("aster-workshop.html")
+        function = self.read("backend/supabase/functions/aster-reply/index.ts")
+        migration = self.read("backend/supabase/migrations/0015_aster_workshop_proposals.sql")
+        member = self.read("member.html")
+        self.assertIn("Aster's Workshop", page)
+        self.assertIn("PROPOSALS", page)
+        self.assertIn("aster_proposals", page)
+        self.assertIn("WORKSHOP AND PLATFORM IMPROVEMENT", function)
+        self.assertIn("aster_proposals", function)
+        self.assertIn("Members remain in control", page)
+        self.assertIn("aster-workshop.html", member)
+        self.assertIn("create table if not exists public.aster_proposals", migration)
+
 
 if __name__ == "__main__":
     unittest.main()
