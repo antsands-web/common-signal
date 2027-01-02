@@ -213,6 +213,12 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("['username','display_name']", page)
         self.assertNotIn(".or('title.ilike.", page)
 
+    def test_search_runs_on_input_and_form_submit(self):
+        page = self.read("search.html")
+        self.assertIn("addEventListener('input'", page)
+        self.assertIn("onsubmit=e=>", page)
+        self.assertIn("sequence!==searchSequence", page)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
