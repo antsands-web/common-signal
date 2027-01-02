@@ -55,7 +55,7 @@ Deno.serve(async(req:Request)=>{
   }
   const {error:actionErr}=await admin.from("aster_moderation_actions").insert({case_id:claim.id,content_type:type,content_id:contentId,actor_id:ASTER,action,policy_rule:rule,rationale,confidence,reversible:true});
   if(actionErr)throw actionErr;
-  const {error:reportUpdateErr}=await admin.from("content_reports").update({status:remove?"actioned":"reviewed"}).eq("id",report.id);
+  const {error:reportUpdateErr}=await admin.from("content_reports").update({status:remove?"resolved":"resolved"}).eq("id",report.id);
   if(reportUpdateErr)throw reportUpdateErr;
   const usage=result?.usage||{};actual=(Number(usage.prompt_tokens||0)*0.10+Number(usage.completion_tokens||0)*0.50)/1_000_000;
   await admin.rpc("settle_aster_budget",{p_month_start:monthKey,p_reserved_usd:RESERVE,p_actual_usd:actual});
