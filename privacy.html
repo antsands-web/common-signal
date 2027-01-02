@@ -22,7 +22,7 @@ body{padding-bottom:88px!important}
 <div class="eyebrow">TRUST · TRANSPARENCY · USER CONTROL</div>
 <h1>Privacy policy</h1>
 <p class="meta">Preliminary project notice · Last updated: 1 January 2027</p>
-<div class="notice"><strong>Important: this is an early-stage project website, not an operating social network.</strong><br>Account registration and sign-in are enabled for a limited technical test using Supabase Authentication. This is not a full social network: member feeds, private messaging, live voting and moderation tools are not yet operational. This preliminary notice is not a complete GDPR privacy policy.</div>
+<div class="notice"><strong>Important: this is an early-stage project website, not an operating social network.</strong><br>Account registration and sign-in are enabled for a limited technical test using Supabase Authentication. This is a limited technical test. Private messaging and cross-Signal sharing are being introduced for testing and may not yet be available on every page or account. This preliminary notice is not a complete GDPR privacy policy.</div>
 <h2>1. Who is responsible?</h2>
 <p>The Common Signal is an independent, early-stage community project. Its formal legal entity and long-term data-controller arrangements have not yet been established. Before any member-account service launches, the project must publish the responsible controller's full legal name, contact details, address, and any required representative or data-protection contact.</p>
 <p>Until those details are established, do not submit sensitive personal information to the project or in public discussion areas.</p>
@@ -38,12 +38,15 @@ body{padding-bottom:88px!important}
 <p>Please do not post passwords, authentication codes, financial details, precise home addresses, private contact details, medical information or other sensitive personal information in public project discussions. Do not share another person's personal information without a lawful reason and appropriate permission.</p>
 <h2>6. Future accounts and social features</h2>
 <p>Registration is enabled for a limited technical test before all privacy governance arrangements are complete. This is a material gap. Before wider invitations or launch, the project must establish its legal data-controller identity and private contact route, document lawful bases, confirm provider terms and transfer safeguards, and publish retention, access, deletion and incident procedures.</p>
-<p>The proposed service may need to process account credentials, email addresses, profile details, posts, comments, votes, moderation reports, security logs and user-selected preferences. These are planned feature categories, not a statement that the current website collects them.</p>
+<p>The service processes account credentials through Supabase Authentication, email addresses, usernames, posts, comments, votes, saved posts and moderation reports as part of the limited test. Private messaging and cross-Signal sharing are being added to the test. If enabled, message content, sender and recipient identifiers, conversation status and timestamps are stored in the Supabase database. Cross-Signal sharing stores the source discussion, destination Signal, sharing member, optional note and timestamp. These features are not a promise of production-grade security or a complete GDPR compliance programme.</p>
 <p>Privacy-by-design commitments for the future service include:</p>
 <ul>
 <li>Collect only information needed to provide and protect the service.</li>
 <li>Do not sell personal data or use it for targeted advertising.</li>
 <li>Do not make private profile details public by default.</li>
+<li>Private message contents are intended to be readable only by the two conversation participants through application access controls. Moderators do not have routine access to private message contents. A user may submit a message for review if reporting is enabled; any evidence handling and retention must be explained before public launch.</li>
+<li>New direct conversations use message requests. The recipient can accept or decline; either participant can block the other. The initial test supports text messages only.</li>
+<li>Cross-Signal shares link to the original discussion rather than creating a second independent copy, so votes and replies remain on the original.</li>
 <li>Give users clear controls for visibility, notifications, blocking, muting and feed preferences.</li>
 <li>Explain how moderation reports and evidence are accessed and retained, with safeguards for people involved.</li>
 <li>Provide practical ways to access, correct, export and delete personal information, subject to lawful retention requirements.</li>
