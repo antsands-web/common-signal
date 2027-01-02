@@ -100,6 +100,8 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("loadRequest", community)
         self.assertIn("searchTimer", community)
         self.assertIn("aria-busy", community)
+        self.assertIn("padding-bottom:calc(68px + 76px", community)
+        self.assertIn("max-height:min(58vh,480px)", community)
         self.assertIn("signal-tag", community)
         self.assertNotIn("art()", community)
         self.assertIn("Back to '+signalName", discussion)
