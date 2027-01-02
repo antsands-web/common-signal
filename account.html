@@ -41,6 +41,18 @@ body{padding-bottom:88px!important}
  if(!window.supabase||!cfg.url||!cfg.key){status.textContent='Account service configuration is missing. Please try again later.';signup.disabled=login.disabled=true;return;}
  const client=window.supabase.createClient(cfg.url,cfg.key);
  const busy=v=>{login.disabled=v;};
+ const safeDestination=()=>{
+  const next=new URLSearchParams(window.location.search).get('next');
+  if(!next)return 'profile.html';
+  try{
+   const target=new URL(next,window.location.origin);
+   if(target.origin!==window.location.origin)return 'profile.html';
+   const page=target.pathname.replace(/^\\/+/, '');
+   if(page==='community.html'||page==='signals.html')return page;
+   if(page==='discussion.html'&&/^[0-9a-f-]{36}$/i.test(target.searchParams.get('id')||''))return page+target.search;
+  }catch(e){}
+  return 'profile.html';
+ };
  signup.addEventListener('click',async()=>{
   const username=document.getElementById('username').value.trim(),email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
   if(!/^[A-Za-z0-9_]{3,24}$/.test(username)){status.textContent='Choose a username of 3–24 letters, numbers or underscores.';return;}
@@ -54,11 +66,11 @@ body{padding-bottom:88px!important}
   const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
   if(!email||!password){status.textContent='Enter your email and password.';return;}
   busy(true);status.textContent='Signing in…';
-  try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;status.textContent='Signed in. Opening the community…';const next=new URLSearchParams(window.location.search).get('next');const destination=['community.html','signals.html','discussion.html'].includes(next)?next:'profile.html';window.location.href=destination;}
+  try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;status.textContent='Signed in. Opening the community…';const destination=safeDestination();window.location.href=destination;}
   catch(e){status.textContent=e.message||'Sign-in failed.';}finally{busy(false);}
  });
  const {data:{session}}=await client.auth.getSession();
- if(session){const next=new URLSearchParams(window.location.search).get('next');const destination=['community.html','signals.html','discussion.html'].includes(next)?next:'profile.html';window.location.replace(destination);}
+ if(session){const destination=safeDestination();window.location.replace(destination);}
 })();
 </script>
 <nav class="site-nav" aria-label="Main navigation">
