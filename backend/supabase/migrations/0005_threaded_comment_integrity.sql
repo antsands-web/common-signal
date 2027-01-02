@@ -1,3 +1,5 @@
+alter table public.comments add column if not exists updated_at timestamptz not null default now();
+
 -- Ensure threaded replies cannot point to a comment on a different post.
 create or replace function public.validate_common_signal_comment_parent()
 returns trigger
