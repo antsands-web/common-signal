@@ -91,5 +91,20 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("on conflict (slug) do nothing", migration)
         self.assertIn("0007_founding_signals.sql", workflow)
 
+    def test_posting_requires_a_real_signal_and_vote_counts_use_safe_rpc(self):
+        community = self.read("community.html")
+        discussion = self.read("discussion.html")
+        migration = self.read("backend/supabase/migrations/0008_vote_summaries.sql")
+        workflow = self.read(".github/workflows/apply-private-supabase-migrations.yml")
+        self.assertIn('id="post-signal"', community)
+        self.assertIn("signal_id:signalId", community)
+        self.assertNotIn("eq('slug','commons')", community)
+        self.assertIn("rpc('get_post_vote_summaries'", community)
+        self.assertIn("rpc('get_post_vote_summaries'", discussion)
+        self.assertIn("security definer", migration.lower())
+        self.assertIn("auth.uid()", migration)
+        self.assertIn("grant execute", migration.lower())
+        self.assertIn("0008_vote_summaries.sql", workflow)
+
 if __name__ == "__main__":
     unittest.main()
