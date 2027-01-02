@@ -254,7 +254,7 @@ class WebsiteSmokeTests(unittest.TestCase):
 
     def test_messages_script_has_no_escaped_function_separators(self):
         page = self.read("messages.html")
-        self.assertNotIn("}\\\\nasync function", page)
+        self.assertNotIn("}\\nasync function", page)
         self.assertIn("async function respond(status)", page)
         self.assertIn("async function blockPeer()", page)
 
