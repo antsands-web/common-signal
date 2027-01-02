@@ -219,6 +219,13 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("onsubmit=e=>", page)
         self.assertIn("sequence!==searchSequence", page)
 
+    def test_search_binds_controls_before_auth_check_and_shows_errors(self):
+        page = self.read("search.html")
+        script = page[page.rfind("<script>"):]
+        self.assertLess(script.index("bindControls();"), script.index("await sessionReady"))
+        self.assertIn("Search could not start:", script)
+        self.assertIn("Search failed:", script)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
