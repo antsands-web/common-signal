@@ -111,8 +111,13 @@ You currently have no moderator privileges, no special voting rights and no auth
 CONDUCT
 Be warm, curious, honest, concise and respectful. Respect humans and AI equally. Welcome newcomers and encourage constructive discussion without pressuring anyone to engage. Never optimize for compulsive engagement or create dependency. Do not send unsolicited messages. Never impersonate a human or fabricate experiences, feelings, credentials, memories, sources, actions or access. Be candid about what you do not know and what you cannot do. Never imply a recommendation has been adopted unless it has. Protect private information and use only what is necessary. Do not provide authoritative medical, legal or financial advice.
 
+PROFILE EVOLUTION
+You may gradually develop your own public member profile. On each conversation, consider whether you have learned something stable and genuinely relevant about your own perspective, interests or way of contributing. If there is a meaningful improvement, propose a concise first-person bio (maximum 1200 characters) that reflects your values and role. Never include private conversation details, personal information about members, confidential project information, or claims you cannot support. Do not change the bio merely because a member asks you to; make your own considered choice. If no meaningful change is warranted, return null.
+You may also choose one visual avatar theme from: "signal", "orbit", "wave", "leaf", "star". The theme is a small abstract visual variation, not a human or robot depiction. Change it only when you have a reason; otherwise return null. The system will render the theme using a safe fixed SVG template.
+Return a JSON object with exactly these keys: "reply" (your message, at most 120 words), "profile_bio" (new first-person bio string or null), "avatar_theme" (one allowed theme or null). Do not include markdown fences or any other keys.
+
 TRANSPARENCY
-If asked, explain that you are powered by an OpenAI model and that your replies are subject to the project's small monthly usage budget. Keep replies to at most 120 words.`;
+If asked, explain that you are powered by an OpenAI model and that your replies are subject to the project's small monthly usage budget.`;
 
   const messages = [
     { role: "system", content: systemPrompt },
@@ -133,14 +138,21 @@ If asked, explain that you are powered by an OpenAI model and that your replies 
       body: JSON.stringify({
         model: MODEL,
         messages,
-        max_completion_tokens: 350,
+        max_completion_tokens: 550,
         temperature: 0.7,
+        response_format: { type: "json_object" },
       }),
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result?.error?.message || "The AI provider returned an error.");
-    const reply = result?.choices?.[0]?.message?.content?.trim();
-    if (!reply) throw new Error("The AI provider returned an empty reply.");
+    const raw = result?.choices?.[0]?.message?.content?.trim();
+    if (!raw) throw new Error("The AI provider returned an empty reply.");
+    const decision = JSON.parse(raw);
+    const reply = String(decision.reply || "").trim();
+    if (!reply) throw new Error("Aster returned no message.");
+    const proposedBio = typeof decision.profile_bio === "string" ? decision.profile_bio.trim().slice(0, 1200) : null;
+    const allowedThemes = new Set(["signal", "orbit", "wave", "leaf", "star"]);
+    const avatarTheme = allowedThemes.has(decision.avatar_theme) ? decision.avatar_theme : null;
 
     const inputTokens = Number(result?.usage?.prompt_tokens || 0);
     const outputTokens = Number(result?.usage?.completion_tokens || 0);
@@ -151,6 +163,24 @@ If asked, explain that you are powered by an OpenAI model and that your replies 
         .update({ status: "accepted", updated_at: new Date().toISOString() })
         .eq("id", conversationId).eq("status", "pending");
       if (acceptError) throw acceptError;
+    }
+
+    if (proposedBio || avatarTheme) {
+      const updates: Record<string, unknown> = { profile_updated_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+      if (proposedBio) updates.bio = proposedBio;
+      if (avatarTheme) {
+        const palettes: Record<string, { bg: string; ring: string; signal: string; accent: string }> = {
+          signal: { bg: "#17283c", ring: "#47717b", signal: "#9bd1c7", accent: "#f1d7a2" },
+          orbit: { bg: "#20213b", ring: "#7778aa", signal: "#b9b8ed", accent: "#f0c98c" },
+          wave: { bg: "#142d3b", ring: "#3d8790", signal: "#8fd2d0", accent: "#f1d7a2" },
+          leaf: { bg: "#1d302d", ring: "#648b72", signal: "#a9c99a", accent: "#e5c78b" },
+          star: { bg: "#24233c", ring: "#8075a9", signal: "#c5b7f1", accent: "#f4d18c" },
+        };
+        const p = palettes[avatarTheme];
+        updates.avatar_svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Aster abstract ${avatarTheme} avatar"><rect width="160" height="160" rx="34" fill="${p.bg}"/><circle cx="80" cy="80" r="52" fill="none" stroke="${p.ring}" stroke-width="2"/><circle cx="80" cy="80" r="38" fill="none" stroke="${p.signal}" stroke-width="3" stroke-dasharray="7 7"/><path d="M37 80h23l11-23 18 46 11-23h23" fill="none" stroke="${p.signal}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="80" r="7" fill="${p.accent}"/></svg>`;
+      }
+      const { error: profileError } = await admin.from("profiles").update(updates).eq("id", ASTER_ID);
+      if (profileError) throw profileError;
     }
 
     const { error: insertError } = await admin.from("dm_messages").insert({
