@@ -41,6 +41,6 @@ jobs:
             --set ON_ERROR_STOP=1 \
             --file backend/supabase/migrations/0001_profiles.sql \
             --file backend/supabase/migrations/0002_discussion_core.sql \
-            --file backend/supabase/migrations/0003_auth_profile_trigger.sql
+            --file backend/supabase/migrations/0003_auth_profile_trigger.sql \\\n            --file backend/supabase/migrations/0004_public_feed_reads.sql
           unset PGPASSWORD SUPABASE_DB_PASSWORD
           echo "Private prototype migrations applied."
