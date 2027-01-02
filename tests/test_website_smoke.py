@@ -205,6 +205,14 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("aster_processed_messages", function)
         self.assertNotIn("openai_aster", page)
 
+    def test_search_uses_individual_field_queries(self):
+        page = self.read("search.html")
+        self.assertIn("async function searchFields", page)
+        self.assertIn(".ilike(field,like)", page)
+        self.assertIn("['title','body']", page)
+        self.assertIn("['username','display_name']", page)
+        self.assertNotIn(".or('title.ilike.", page)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
