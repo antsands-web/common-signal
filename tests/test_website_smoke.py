@@ -34,6 +34,16 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("private privacy contact", page)
         self.assertIn("retention", page)
 
+    def test_discussion_has_threaded_replies_and_member_controls(self):
+        page = self.read("discussion.html")
+        self.assertIn("parent_id:replyTo", page)
+        self.assertIn("reply-comment", page)
+        self.assertIn("edit-comment", page)
+        self.assertIn("delete-comment", page)
+        self.assertIn("toggleSave", page)
+        self.assertIn("content_reports", page)
+        self.assertIn("validate_common_signal_comment_parent", self.read("backend/supabase/migrations/0005_threaded_comment_integrity.sql"))
+
     def test_community_no_longer_uses_fictional_demo_posts(self):
         page = self.read("community.html")
         self.assertIn('id="quick-text"', page)
