@@ -176,6 +176,22 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Saved discussions", page)
         self.assertIn("Signals you follow", page)
 
+    def test_aster_ai_reply_is_server_side_and_monthly_capped(self):
+        page = self.read("messages.html")
+        function = self.read("backend/supabase/functions/aster-reply/index.ts")
+        budget = self.read("backend/supabase/migrations/0010_aster_monthly_usage_cap.sql")
+        guard = self.read("backend/supabase/migrations/0011_aster_message_processing_guard.sql")
+        self.assertIn("db.functions.invoke('aster-reply'", page)
+        self.assertIn('Deno.env.get("openai_aster")', function)
+        self.assertIn('model: MODEL', function)
+        self.assertIn('"gpt-6-luna"', function)
+        self.assertIn("reserve_aster_budget", function)
+        self.assertIn("settle_aster_budget", function)
+        self.assertIn("<= 3.00", budget)
+        self.assertIn("aster_processed_messages", function)
+        self.assertIn("verify_jwt", function.lower())
+        self.assertNotIn("openai_aster", page)
+
 
 if __name__ == "__main__":
     unittest.main()
