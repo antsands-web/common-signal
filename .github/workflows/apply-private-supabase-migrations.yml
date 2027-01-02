@@ -45,7 +45,7 @@ jobs:
             --file backend/supabase/migrations/0004_public_feed_reads.sql \
             --file backend/supabase/migrations/0005_threaded_comment_integrity.sql \
             --file backend/supabase/migrations/0006_signal_follows.sql \
-            --file backend/supabase/migrations/0007_founding_signals.sql \\
+            --file backend/supabase/migrations/0007_founding_signals.sql \
             --file backend/supabase/migrations/0008_private_vote_summaries.sql
           unset PGPASSWORD SUPABASE_DB_PASSWORD
           echo "Private prototype migrations applied."
