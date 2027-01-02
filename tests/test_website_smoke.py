@@ -18,11 +18,14 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("signInWithPassword", page)
         self.assertIn("https://thecommonsignal.cloud/account.html", page)
         self.assertIn("profile.html", page)
+        self.assertIn("signals.html", page)
 
     def test_profile_requires_session_and_supports_signout(self):
         page = self.read("profile.html")
         self.assertIn("client.auth.getSession()", page)
         self.assertIn("client.auth.signOut()", page)
+        self.assertIn("Discussions", page)
+        self.assertIn("Signals", page)
         self.assertIn(".from('profiles')", page)
 
     def test_privacy_notice_discloses_current_gaps(self):
@@ -47,6 +50,11 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Home</a>", page)
         self.assertNotIn("FICTIONAL EXAMPLES", page)
         self.assertNotIn("DEMO POST", page)
+        signals = self.read("signals.html")
+        self.assertIn("Search Signals", signals)
+        self.assertIn("community.html?signal=", signals)
+        self.assertIn("Load older posts", page)
+        self.assertIn("aria-label=\"Main navigation\"", discussion)
 
 if __name__ == "__main__":
     unittest.main()
