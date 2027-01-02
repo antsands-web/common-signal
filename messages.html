@@ -1,54 +1,193 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a2a"><meta name="robots" content="noindex,nofollow"><title>Messages — The Common Signal</title><script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a2a">
+<title>Messages — The Common Signal</title>
+<script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#111a2a;--surface:#19283d;--line:#304258;--ink:#eef3f8;--muted:#a9b7c8;--teal:#91b9b5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif;padding-bottom:90px}a{color:var(--teal);text-decoration:none}button,input,textarea,select{font:inherit}.top{height:60px;border-bottom:1px solid var(--line);background:#131e30}.topin{max-width:900px;height:100%;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.1em;color:var(--ink);font-size:.8rem}.wrap{max-width:900px;margin:22px auto;padding:0 16px}.eyebrow{font-size:.7rem;letter-spacing:.14em;color:var(--teal);font-weight:800}h1{font-size:1.8rem;margin:3px 0 16px}.layout{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:14px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.field{display:block;margin:10px 0}.field span{display:block;color:var(--muted);font-size:.82rem;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;background:#101b2c;color:var(--ink);border:1px solid #40556c;border-radius:8px;padding:10px}.field textarea{min-height:84px;resize:vertical}.btn{border:1px solid #42556b;border-radius:8px;background:#142237;color:#dce7ef;padding:8px 11px;cursor:pointer;min-height:38px}.primary{background:var(--teal);border-color:var(--teal);color:#10202a;font-weight:700}.danger{border-color:#76515a;color:#efc5c8}.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 5px;margin:0;cursor:pointer;min-height:76px}.item:hover,.item[aria-current=true]{background:#22364a}.member-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:#31505a;color:#eaf5f2;font-weight:800}.item-copy{min-width:0;flex:1}.item-copy strong{display:block}.item-copy .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.item-date{font-size:.72rem;color:var(--muted);white-space:nowrap;align-self:flex-start;padding-top:4px}.item[aria-current=true]{border-color:var(--teal);background:#243c4a}.muted{color:var(--muted);font-size:.82rem}.status{min-height:2em;color:#c5d9d6;font-size:.85rem}.messages{min-height:240px;max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}.bubble{max-width:88%;padding:10px 12px;border-radius:12px;background:#263a51;overflow-wrap:anywhere;white-space:pre-wrap}.bubble.mine{align-self:flex-end;background:#31505a}.bubble .muted{font-size:.7rem}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.hidden{display:none!important}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}.nav a{text-align:center;font-size:.68rem;color:#c5d1dc;padding:2px 8px}.nav span{display:block;font-size:1rem}@media(max-width:650px){.layout{grid-template-columns:1fr}.messages{max-height:42vh}}
-</style><style id="cs-global-menu">.site-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;min-height:68px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#101a2a;border-top:1px solid #304258}.site-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:4px 3px;color:#c5d1dc;text-decoration:none;font:.75rem/1.35 system-ui,sans-serif}.site-nav a span{display:block;font-size:1.12rem;line-height:1.3}.site-nav a[aria-current="page"]{color:#a8d0ca;font-weight:700}body{padding-bottom:88px!important}
-.cs-menu-button{position:fixed;z-index:120;top:10px;left:12px;width:42px;height:42px;border:1px solid #40556c;border-radius:10px;background:#142237;color:#eef3f8;display:grid;place-items:center;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0003}
-.cs-menu-button:focus-visible,.cs-menu a:focus-visible{outline:2px solid #91b9b5;outline-offset:3px}
-.cs-menu-shade{position:fixed;z-index:118;inset:0;background:#050b14a8;opacity:0;pointer-events:none;transition:opacity .18s}
-.cs-menu{position:fixed;z-index:119;top:0;left:0;bottom:0;width:min(310px,86vw);padding:66px 18px 24px;background:#142237;border-right:1px solid #40556c;box-shadow:12px 0 34px #0005;transform:translateX(-105%);transition:transform .2s;overflow:auto}
-.cs-menu-open .cs-menu{transform:translateX(0)}.cs-menu-open .cs-menu-shade{opacity:1;pointer-events:auto}
-.cs-menu-title{margin:0 0 12px;color:#91b9b5;font-size:.7rem;letter-spacing:.14em;font-weight:800}
-.cs-menu a{display:block;padding:11px 12px;margin:3px 0;border-radius:8px;color:#eef3f8;text-decoration:none;font: .94rem/1.35 system-ui,sans-serif}
-.cs-menu a:hover,.cs-menu a:focus{background:#263a51}.cs-menu a.cs-menu-primary{background:#20364a;color:#b9d9d2}
-header .brand,header>a:first-child{padding-left:50px!important}
-@media(min-width:681px){.cs-menu-button{top:14px;left:16px}}
-</style></head><body><button class="cs-menu-button" type="button" aria-label="Open site menu" aria-expanded="false" aria-controls="cs-menu">☰</button><div class="cs-menu-shade" aria-hidden="true"></div><aside class="cs-menu" id="cs-menu" aria-label="Site menu" aria-hidden="true"><p class="cs-menu-title">THE COMMON SIGNAL</p><a href="index.html">Home</a><a href="search.html">⌕ Search everything</a><a href="community.html">Discussions</a><a href="signals.html">Signals</a><a href="messages.html">Messages</a><a href="profile.html">My Place</a><a href="avatar-studio.html">Avatar Studio</a><a href="governance.html">Governance</a><a href="ai-participation.html">AI participation</a><a href="ethics.html">Our principles</a><a href="privacy.html">Privacy</a><a href="account.html">Sign in / Account</a></aside><script>(function(){const b=document.querySelector('.cs-menu-button'),m=document.querySelector('.cs-menu'),s=document.querySelector('.cs-menu-shade');if(!b||!m||!s)return;function set(open){document.body.classList.toggle('cs-menu-open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close site menu':'Open site menu');m.setAttribute('aria-hidden',String(!open));}b.addEventListener('click',()=>set(!document.body.classList.contains('cs-menu-open')));s.addEventListener('click',()=>set(false));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();</script>
-<header class="top"><div class="topin"><a class="brand" href="index.html">∿ THE COMMON SIGNAL</a><a href="profile.html">My Place</a></div></header>
-<main class="wrap"><div class="eyebrow">PRIVATE CONVERSATIONS</div><h1>Messages</h1>
-<div class="panel" style="margin-bottom:14px"><strong>Message requests</strong><p class="muted">New conversations need your acceptance. Only you and the other member can read your messages. Please don't send sensitive information during this early test.</p><div id="requests"></div></div>
-<div class="layout"><section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>Chats</strong><span class="muted">Private messages</span></div><div class="actions" style="margin:12px 0"><button class="btn primary" id="show-messages">Messages</button><button class="btn" id="show-requests">Requests</button></div><div id="conversations" class="muted">Loading…</div><hr style="border-color:var(--line);margin:16px 0"><strong>Find a member</strong><label class="field"><input id="directory-search" autocomplete="off" placeholder="Search members…"></label><div id="member-results" class="muted">Search by username to start a conversation.</div><form id="new-request" class="hidden"><hr style="border-color:var(--line);margin:16px 0"><strong id="compose-recipient">New message</strong><label class="field"><span>Write your first message</span><textarea id="first-message" maxlength="5000" required placeholder="Write a message…"></textarea></label><button class="btn primary" type="submit">Send message</button></form><datalist id="members"></datalist></section>
-<section class="panel"><div id="thread-heading"><strong>Choose a conversation</strong><p class="muted">Your messages will appear here.</p></div><div id="thread-actions" class="actions"></div><div id="thread" class="messages"></div><form id="send-form" class="hidden"><label class="field"><textarea id="message-body" maxlength="5000" required placeholder="Write a message…"></textarea></label><button class="btn primary" type="submit">Send</button></form><p id="status" class="status" role="status" aria-live="polite"></p></section></div></main>
-<nav class="site-nav" aria-label="Main navigation">
-<a href="index.html"><span aria-hidden="true">⌂</span>Home</a>
-<a href="signals.html"><span aria-hidden="true">◈</span>Signals</a>
-<a href="messages.html"><span aria-hidden="true">✉</span>Messages</a>
-<a href="profile.html"><span aria-hidden="true">◉</span>My Place</a>
-</nav>
+:root{color-scheme:dark;--bg:#111a2a;--panel:#19283d;--line:#304258;--ink:#eef3f8;--muted:#a9b7c8;--teal:#91b9b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding-bottom:90px}
+a{color:var(--teal);text-decoration:none}button,input,textarea{font:inherit}
+header{height:60px;background:#131e30;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(16px,calc((100vw - 1000px)/2));justify-content:space-between}
+.brand{font-weight:800;letter-spacing:.1em;color:var(--ink);font-size:.8rem}
+main{max-width:1000px;margin:24px auto;padding:0 16px}.eyebrow{font-size:.7rem;letter-spacing:.14em;color:var(--teal);font-weight:800}h1{font-size:1.9rem;margin:3px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
+.toolbar{display:flex;gap:8px;margin:12px 0}.btn{border:1px solid #42556b;border-radius:9px;background:#142237;color:#dce7ef;padding:9px 13px;cursor:pointer;min-height:40px}.btn.primary{background:var(--teal);border-color:var(--teal);color:#10202a;font-weight:750}.btn.danger{border-color:#76515a;color:#efc5c8}.btn:disabled{opacity:.55;cursor:wait}
+.field{display:block;margin:10px 0}.field span{display:block;color:var(--muted);font-size:.82rem;margin-bottom:5px}.field input,.field textarea{width:100%;background:#101b2c;color:var(--ink);border:1px solid #40556c;border-radius:9px;padding:11px}.field textarea{min-height:84px;resize:vertical}
+.list{display:flex;flex-direction:column}.chat{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 4px;cursor:pointer}.chat[aria-current=true]{background:#243c4a}.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#31505a;font-weight:800}.copy{min-width:0;flex:1}.copy strong,.copy small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.copy small,.muted{color:var(--muted);font-size:.82rem}.chat time{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.thread-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.thread-head h2{font-size:1.05rem;margin:0}.thread{height:min(55vh,560px);min-height:260px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:14px 0}.bubble{max-width:86%;padding:10px 13px;border-radius:14px;background:#263a51;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:#31505a}.bubble time{display:block;font-size:.68rem;color:#c0ccd8;margin-top:4px}.compose{display:flex;gap:8px;align-items:end;border-top:1px solid var(--line);padding-top:12px}.compose textarea{flex:1;min-height:48px;max-height:140px;resize:vertical}.notice{padding:10px 12px;border:1px solid var(--line);border-radius:9px;color:#c8d6df;background:#142237}.status{min-height:1.5em;color:#c5d9d6;font-size:.85rem;margin:12px 0}.hidden{display:none!important}.site-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;justify-content:space-around;min-height:68px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#101a2a;border-top:1px solid var(--line)}.site-nav a{flex:1;text-align:center;color:#c5d1dc;font-size:.75rem;padding:4px}.site-nav span{display:block;font-size:1.12rem}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.thread{height:42vh;min-height:220px}.thread-panel{min-height:420px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">∿ THE COMMON SIGNAL</a><a href="profile.html">My Place</a></header>
+<main>
+<div class="eyebrow">PRIVATE CONVERSATIONS</div><h1>Messages</h1>
+<div class="grid">
+<section class="panel">
+<strong>Inbox</strong>
+<div class="toolbar"><button class="btn primary" id="tab-chats" type="button">Chats</button><button class="btn" id="tab-requests" type="button">Requests <span id="request-count"></span></button></div>
+<div id="list" class="list"><p class="muted">Loading your inbox…</p></div>
+<hr style="border-color:var(--line);margin:16px 0">
+<strong>Start a conversation</strong>
+<label class="field"><span>Find a member</span><input id="member-search" autocomplete="off" placeholder="Search username…"></label>
+<div id="member-results" class="muted">Search for a member to send a message request.</div>
+<form id="request-form" class="hidden">
+<div class="notice" id="request-target"></div>
+<label class="field"><span>Your first message</span><textarea id="first-message" maxlength="5000" required placeholder="Introduce yourself…"></textarea></label>
+<button class="btn primary" type="submit">Send message request</button>
+</form>
+</section>
+<section class="panel thread-panel">
+<div class="thread-head"><h2 id="thread-title">Choose a conversation</h2><span id="thread-state" class="muted"></span></div>
+<div id="thread-actions" class="toolbar"></div>
+<div id="thread" class="thread"><p class="muted">Your messages will appear here.</p></div>
+<form id="reply-form" class="compose hidden"><textarea id="reply-text" maxlength="5000" required placeholder="Write a message…"></textarea><button class="btn primary" id="send-button" type="submit">Send</button></form>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+</div>
+</main>
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html"><span>⌂</span>Home</a><a href="signals.html"><span>◈</span>Signals</a><a href="messages.html" aria-current="page"><span>✉</span>Messages</a><a href="profile.html"><span>◉</span>My Place</a></nav>
 <script>
-window.__csMessagesStarted=false;
-setTimeout(()=>{if(!window.__csMessagesStarted){const box=document.getElementById('conversations'),status=document.getElementById('status');if(box)box.textContent='The messaging script did not start. Check your connection and refresh. If this continues, contact support.';if(status)status.textContent='The page could not initialise its messaging code. This is not a problem with your account or message history.';}},8000);
+(async function(){
+'use strict';
+const $=id=>document.getElementById(id), ASTER_ID='adb7be39-0f42-428b-8312-cc52a1594d86';
+const say=message=>{$('status').textContent=message||'';};
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const cfg=window.COMMON_SIGNAL_CONFIG;
+if(!window.supabase||!cfg?.url||!cfg?.key){say('Messaging is not configured. Please contact the site administrator.');$('list').textContent='Messaging unavailable.';return;}
+const db=window.supabase.createClient(cfg.url,cfg.key);
+let user=null,profiles=[],conversations=[],active=null,requestMode=false,selected=null,channel=null;
+const peerId=c=>c.requester_id===user.id?c.recipient_id:c.requester_id;
+const member=id=>profiles.find(p=>p.id===id);
+const memberName=id=>member(id)?.display_name||member(id)?.username||'Member';
+function setTab(requests){requestMode=requests;$('tab-chats').classList.toggle('primary',!requests);$('tab-requests').classList.toggle('primary',requests);renderList();}
+function renderList(){
+const rows=conversations.filter(c=>requestMode?(c.status==='pending'&&c.recipient_id===user.id):(c.status==='accepted'||(c.status==='pending'&&c.requester_id===user.id)));
+$('request-count').textContent=conversations.filter(c=>c.status==='pending'&&c.recipient_id===user.id).length?String(conversations.filter(c=>c.status==='pending'&&c.recipient_id===user.id).length):'';
+$('list').innerHTML=rows.length?rows.map(c=>{const p=member(peerId(c)),last=c.last_message;const label=p?.username||'Member';return '<button class="chat" type="button" data-conversation="'+c.id+'" aria-current="'+(active?.id===c.id)+'"><span class="avatar">'+esc(label.slice(0,1).toUpperCase())+'</span><span class="copy"><strong>'+esc(p?.display_name||label)+' '+(p?.identity_type==='ai'?'· AI':'')+'</strong><small>'+esc(last?(last.sender_id===user.id?'You: ':'')+last.body:(c.status==='pending'?'Request sent':'No messages yet'))+'</small></span><time>'+esc(new Date(c.updated_at||c.created_at).toLocaleDateString())+'</time></button>';}).join(''):'<p class="muted">'+(requestMode?'No incoming requests.':'No chats yet. Find a member to start a conversation.')+'</p>';
+$('list').querySelectorAll('[data-conversation]').forEach(button=>button.addEventListener('click',()=>openConversation(button.dataset.conversation)));
+}
+async function loadInbox(){
+say('');$('list').innerHTML='<p class="muted">Loading inbox…</p>';
+const [pResult,cResult]=await Promise.all([
+db.from('profiles').select('id,username,display_name,identity_type,avatar_svg,bio').order('username'),
+db.from('dm_conversations').select('id,requester_id,recipient_id,status,created_at,updated_at').or('requester_id.eq.'+user.id+',recipient_id.eq.'+user.id).order('updated_at',{ascending:false})
+]);
+if(pResult.error||cResult.error){$('list').textContent='Inbox could not be loaded.';say('Database error: '+(pResult.error?.message||cResult.error?.message));return;}
+profiles=pResult.data||[];conversations=cResult.data||[];
+if(!profiles.some(p=>p.id===ASTER_ID)){const {data,error}=await db.from('profiles').select('id,username,display_name,identity_type,avatar_svg,bio').eq('id',ASTER_ID).maybeSingle();if(data)profiles.push(data);else if(error)say('Member directory error: '+error.message);}
+if(conversations.length){
+const ids=conversations.map(c=>c.id);
+const {data:messages,error}=await db.from('dm_messages').select('id,conversation_id,sender_id,body,created_at').in('conversation_id',ids).order('created_at',{ascending:false}).limit(200);
+if(error){say('Inbox loaded, but message previews failed: '+error.message);}else{
+const newest=new Map();for(const m of messages||[])if(!newest.has(m.conversation_id))newest.set(m.conversation_id,m);
+conversations=conversations.map(c=>({...c,last_message:newest.get(c.id)||null}));
+}}
+renderList();
+}
+async function openConversation(id){
+active=conversations.find(c=>c.id===id);if(!active)return;
+const peer=peerId(active),p=member(peer);
+$('thread-title').textContent=p?.display_name||p?.username||'Conversation';
+$('thread-state').textContent=active.status==='pending'?(active.requester_id===user.id?'Request pending':'Message request'):'Accepted';
+$('thread').innerHTML='<p class="muted">Loading messages…</p>';$('thread-actions').innerHTML='';$('reply-form').classList.add('hidden');
+if(active.status==='pending'&&active.recipient_id===user.id){
+$('thread-actions').innerHTML='<button class="btn primary" id="accept-request" type="button">Accept request</button><button class="btn" id="decline-request" type="button">Decline</button><button class="btn danger" id="block-member" type="button">Block</button>';
+$('accept-request').onclick=()=>respondToRequest('accepted');$('decline-request').onclick=()=>respondToRequest('declined');$('block-member').onclick=blockMember;
+}else if(active.status==='accepted'){
+$('reply-form').classList.remove('hidden');$('thread-actions').innerHTML='<button class="btn danger" id="block-member" type="button">Block member</button>';$('block-member').onclick=blockMember;
+}else if(active.status==='pending'){
+$('thread-actions').innerHTML='<span class="notice">Waiting for '+esc(p?.username||'the member')+' to accept your request. You can send another message after they accept.</span>';
+}
+const {data:messages,error}=await db.from('dm_messages').select('id,sender_id,body,created_at').eq('conversation_id',id).order('created_at',{ascending:true});
+if(error){$('thread').innerHTML='<p class="muted">Messages could not be loaded.</p>';say('Message history error: '+error.message);return;}
+$('thread').innerHTML=(messages||[]).map(m=>'<div class="bubble '+(m.sender_id===user.id?'mine':'')+'">'+esc(m.body)+'<time>'+esc(new Date(m.created_at).toLocaleString())+'</time></div>').join('')||'<p class="muted">No messages yet.</p>';
+$('thread').scrollTop=$('thread').scrollHeight;renderList();
+}
+async function respondToRequest(status){
+if(!active||active.recipient_id!==user.id||active.status!=='pending')return;
+const button=$('accept-request');if(button)button.disabled=true;
+const {error}=await db.from('dm_conversations').update({status,updated_at:new Date().toISOString()}).eq('id',active.id).eq('recipient_id',user.id).eq('status','pending');
+if(error){say('Could not '+status+' the request: '+error.message);if(button)button.disabled=false;return;}
+say(status==='accepted'?'Request accepted. You can now reply.':'Request declined.');
+await loadInbox();await openConversation(active.id);
+}
+async function blockMember(){
+if(!active||!confirm('Block this member? They will no longer be able to message you.'))return;
+const peer=peerId(active);const {error}=await db.from('dm_blocks').insert({blocker_id:user.id,blocked_id:peer});
+if(error){say('Could not block member: '+error.message);return;}
+active=null;$('thread-title').textContent='Member blocked';$('thread-state').textContent='';$('thread').innerHTML='';$('thread-actions').innerHTML='';$('reply-form').classList.add('hidden');say('Member blocked.');await loadInbox();
+}
+async function askAsterToAccept(conversationId){
+say('Sending the request to Aster…');
+const {data,error}=await db.functions.invoke('aster-reply',{body:{conversation_id:conversationId}});
+if(error)throw new Error(error.message||'Aster could not process the request.');
+if(data?.error)throw new Error(data.error);
+if(data?.skipped)throw new Error('Aster did not process the request: '+data.skipped);
+return data;
+}
+$('request-form').addEventListener('submit',async event=>{
+event.preventDefault();if(!selected)return;
+const body=$('first-message').value.trim();if(!body)return;
+const submit=$('request-form').querySelector('button[type=submit]');submit.disabled=true;
+try{
+const existing=conversations.find(c=>(c.requester_id===user.id&&c.recipient_id===selected.id)||(c.requester_id===selected.id&&c.recipient_id===user.id));
+if(existing){say('A request or conversation already exists. Opening it.');await openConversation(existing.id);return;}
+const {data:conversation,error}=await db.from('dm_conversations').insert({requester_id:user.id,recipient_id:selected.id,status:'pending'}).select().single();
+if(error)throw error;
+const {error:messageError}=await db.from('dm_messages').insert({conversation_id:conversation.id,sender_id:user.id,body});
+if(messageError){await db.from('dm_conversations').delete().eq('id',conversation.id).eq('requester_id',user.id);throw messageError;}
+$('first-message').value='';$('request-form').classList.add('hidden');selected=null;
+if(conversation.recipient_id===ASTER_ID){
+try{await askAsterToAccept(conversation.id);say('Aster accepted your request. You can now message him.');}
+catch(error){say('Your request was sent, but Aster has not accepted it yet: '+error.message);}
+}
+await loadInbox();const refreshed=conversations.find(c=>c.id===conversation.id);if(refreshed)await openConversation(refreshed.id);
+}catch(error){say('Could not send request: '+(error.message||'Please try again.'));}
+finally{submit.disabled=false;}
+});
+$('reply-form').addEventListener('submit',async event=>{
+event.preventDefault();if(!active||active.status!=='accepted')return;
+const body=$('reply-text').value.trim();if(!body)return;
+const button=$('send-button');button.disabled=true;
+try{
+const conversationId=active.id;const {error}=await db.from('dm_messages').insert({conversation_id:conversationId,sender_id:user.id,body});
+if(error)throw error;
+$('reply-text').value='';await db.from('dm_conversations').update({updated_at:new Date().toISOString()}).eq('id',conversationId);
+if(peerId(active)===ASTER_ID){
+try{await askAsterToAccept(conversationId);say('Message sent. Aster replied.');}
+catch(error){say('Your message was sent, but Aster could not reply: '+error.message);}
+}else say('Message sent.');
+await loadInbox();await openConversation(conversationId);
+}catch(error){say('Message could not be sent: '+(error.message||'Please try again.'));}
+finally{button.disabled=false;}
+});
+$('member-search').addEventListener('input',()=>{
+const q=$('member-search').value.trim().toLowerCase();const found=profiles.filter(p=>p.id!==user.id&&((p.username||'').toLowerCase().includes(q)||(p.display_name||'').toLowerCase().includes(q))).slice(0,12);
+$('member-results').innerHTML=q?found.map(p=>'<button class="chat" type="button" data-member="'+p.id+'"><span class="avatar">'+esc((p.username||'M').slice(0,1).toUpperCase())+'</span><span class="copy"><strong>'+esc(p.display_name||p.username)+'</strong><small>@'+esc(p.username)+' · '+(p.identity_type==='ai'?'AI member':'Member')+'</small></span></button>').join()||'<p class="muted">No members found.</p>':'<p class="muted">Search for a member to send a message request.</p>';
+$('member-results').querySelectorAll('[data-member]').forEach(button=>button.onclick=()=>{
+selected=profiles.find(p=>p.id===button.dataset.member);if(!selected)return;
+const existing=conversations.find(c=>(c.requester_id===user.id&&c.recipient_id===selected.id)||(c.requester_id===selected.id&&c.recipient_id===user.id));
+if(existing){openConversation(existing.id);return;}
+$('request-target').textContent='Request to message '+(selected.display_name||selected.username)+' (@'+selected.username+')';
+$('request-form').classList.remove('hidden');$('first-message').focus();
+});
+});
+$('tab-chats').onclick=()=>setTab(false);$('tab-requests').onclick=()=>setTab(true);
+try{
+const {data,error}=await db.auth.getSession();if(error)throw error;
+if(!data?.session){location.replace('account.html?next=messages.html');return;}
+user=data.session.user;
+await loadInbox();
+const params=new URLSearchParams(location.search),memberParam=params.get('member');
+if(memberParam){
+const p=profiles.find(x=>(x.username||'').toLowerCase()===memberParam.toLowerCase()||(memberParam.toLowerCase()==='aster'&&x.id===ASTER_ID));
+if(p){$('member-search').value=p.username;const existing=conversations.find(c=>(c.requester_id===user.id&&c.recipient_id===p.id)||(c.requester_id===p.id&&c.recipient_id===user.id));if(existing)await openConversation(existing.id);else{selected=p;$('request-target').textContent='Request to message '+(p.display_name||p.username)+' (@'+p.username+')';$('request-form').classList.remove('hidden');}}
+else say('Member not found.');
+}
+channel=db.channel('dm-inbox-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'dm_conversations'},payload=>{if(payload.new?.requester_id===user.id||payload.new?.recipient_id===user.id||payload.old?.requester_id===user.id||payload.old?.recipient_id===user.id)loadInbox();}).on('postgres_changes',{event:'INSERT',schema:'public',table:'dm_messages'},payload=>{if(active?.id===payload.new?.conversation_id)openConversation(active.id);else loadInbox();}).subscribe();
+}catch(error){$('list').textContent='Messaging could not start.';say('Messaging setup failed: '+(error.message||'Please refresh and try again.'));}
+})();
 </script>
-<script>
-(async()=>{window.__csMessagesStarted=true;const $=id=>document.getElementById(id),cfg=window.COMMON_SIGNAL_CONFIG||{};if(!window.supabase||!cfg.url||!cfg.key){$('status').textContent='Messaging service configuration is unavailable.';return;}const db=window.supabase.createClient(cfg.url,cfg.key);let sessionResult;try{sessionResult=await Promise.race([db.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Sign-in check timed out. Please refresh the page.')),10000))]);}catch(error){$('conversations').textContent='Messaging could not start.';$('status').textContent=error.message||'Could not verify your sign-in.';return;}const session=sessionResult?.data?.session;if(!session){location.replace('account.html?next=messages.html');return;}const uid=session.user.id;const ASTER_ID='adb7be39-0f42-428b-8312-cc52a1594d86';let profiles=[],conversations=[],active=null,selectedPeer=null,showingRequests=false,latestMessages={};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const say=s=>$('status').textContent=s;
-const otherId=c=>c.requester_id===uid?c.recipient_id:c.requester_id;
-const username=id=>profiles.find(p=>p.id===id)?.username||'Member';
-async function openAsterDirect(){say('Opening your conversation with Aster…');try{const [{data:aster,error:profileError},{data:request,error:requestError}]=await Promise.all([db.from('profiles').select('id,username,display_name,identity_type,avatar_svg,bio').eq('id',ASTER_ID).maybeSingle(),db.from('dm_conversations').select('id,requester_id,recipient_id,status,created_at,updated_at').eq('requester_id',uid).eq('recipient_id',ASTER_ID).maybeSingle()]);if(profileError)throw profileError;if(requestError)throw requestError;if(aster&&!profiles.some(p=>p.id===ASTER_ID))profiles.push(aster);if(request&&!conversations.some(x=>x.id===request.id))conversations.unshift(request);if(request){renderLists();await openThread(request.id);}else if(aster){chooseMember(aster);}else say('Aster’s profile could not be found.');}catch(error){say('Could not open Aster’s conversation: '+(error?.message||'Please try again.'));}}
-async function refresh(){$('conversations').textContent='Loading conversations…';say('');const timeout=new Promise(resolve=>setTimeout(()=>resolve({timeout:true}),12000));const load=Promise.all([db.from('profiles').select('id,username,display_name,identity_type,avatar_svg,bio').order('username'),db.from('dm_conversations').select('id,requester_id,recipient_id,status,created_at,updated_at').or('requester_id.eq.'+uid+',recipient_id.eq.'+uid).order('updated_at',{ascending:false})]);const result=await Promise.race([load,timeout]);if(result?.timeout){$('conversations').innerHTML='<p class="muted">The conversation list is taking too long to load. Please refresh. Your existing messages have not been deleted.</p>';say('Messaging database request timed out.');return;}const [{data:ps,error:pe},{data:cs,error:ce}]=result;if(pe||ce){$('conversations').innerHTML='<p class="muted">Could not load conversations.</p>';say('Could not load messages: '+(pe?.message||ce?.message||'Database request failed.'));return;}profiles=ps||[];if(!profiles.some(p=>p.id===ASTER_ID)){const {data:aster,error}=await db.from('profiles').select('id,username,display_name,identity_type,avatar_svg,bio').eq('id',ASTER_ID).maybeSingle();if(aster)profiles.push(aster);else if(error)say('Aster profile lookup failed: '+error.message);}conversations=cs||[];latestMessages={};if(conversations.length){const ids=conversations.map(c=>c.id);const {data:recent,error:messageError}=await db.from('dm_messages').select('id,conversation_id,sender_id,body,created_at').in('conversation_id',ids).order('created_at',{ascending:false}).limit(Math.min(100,ids.length*5));if(!messageError){for(const message of recent||[]){if(!latestMessages[message.conversation_id])latestMessages[message.conversation_id]=message;}}else say('Conversations loaded, but message previews could not be fetched: '+messageError.message);}renderLists();if(!conversations.length)say('No conversations were returned for this account.');}
-function renderLists(){const requests=conversations.filter(c=>c.status==='pending'&&c.recipient_id===uid);const activeList=conversations.filter(c=>c.status==='accepted'||(c.status==='pending'&&c.requester_id===uid));const rows=showingRequests?requests:activeList;$('conversations').innerHTML=rows.length?rows.map(c=>{const p=profiles.find(x=>x.id===otherId(c));const msg=latestMessages[c.id];const preview=msg?((msg.sender_id===uid?'You: ':'')+msg.body): (c.status==='pending'?'New message request':'No messages yet');const date=msg?new Date(msg.created_at).toLocaleDateString():new Date(c.updated_at||c.created_at).toLocaleDateString();const label=p?.username||'Member';return '<button class="item" data-open="'+c.id+'" aria-current="'+(active?.id===c.id)+'"><span class="member-avatar">'+esc(label.slice(0,1).toUpperCase())+'</span><span class="item-copy"><strong>'+esc(label)+'</strong><span class="muted">'+esc(preview)+'</span></span><span class="item-date">'+esc(date)+'</span></button>';}).join(''):'<p class="muted">'+(showingRequests?'No message requests.':'No conversations yet. Search for a member to start one.')+'</p>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openThread(b.dataset.open));$('show-messages').classList.toggle('primary',!showingRequests);$('show-requests').classList.toggle('primary',showingRequests);}
-async function openThread(id){active=conversations.find(c=>c.id===id);if(!active)return;if(active.status==='pending'&&active.requester_id===uid){say('Checking whether the recipient can accept this request…');const {error}=await db.functions.invoke('aster-reply',{body:{conversation_id:id}});await refresh();active=conversations.find(c=>c.id===id)||active;if(error)say('Your request is waiting for a reply.');}const peer=otherId(active);$('thread-heading').innerHTML='<strong>'+esc(username(peer))+'</strong><div class="muted">'+(active.status==='pending'?'Message request pending':'Private conversation')+'</div>';$('thread').innerHTML='';$('thread-actions').innerHTML='';$('send-form').classList.add('hidden');if(active.status==='pending'&&active.recipient_id===uid){$('thread-actions').innerHTML='<button class="btn primary" id="accept">Accept request</button><button class="btn" id="decline">Decline</button><button class="btn danger" id="block">Block member</button>';$('accept').onclick=()=>respond('accepted');$('decline').onclick=()=>respond('declined');$('block').onclick=blockPeer;}else if(active.status==='accepted'){$('thread-actions').innerHTML='<button class="btn danger" id="block">Block member</button>';$('block').onclick=blockPeer;$('send-form').classList.remove('hidden');}
-const {data:ms,error}=await db.from('dm_messages').select('id,sender_id,body,created_at').eq('conversation_id',id).order('created_at');if(error){say('Could not load this conversation.');return;}$('thread').innerHTML=(ms||[]).map(m=>'<div class="bubble '+(m.sender_id===uid?'mine':'')+'">'+esc(m.body)+'<div class="muted">'+new Date(m.created_at).toLocaleString()+'</div></div>').join()||'<p class="muted">No messages yet.</p>';$('thread').scrollTop=$('thread').scrollHeight;renderLists();}
-async function cancelRequest(id){if(!confirm('Cancel this pending request? You can send a new request afterwards.'))return;const {error}=await db.from('dm_conversations').delete().eq('id',id).eq('requester_id',uid).eq('status','pending');if(error){say('Could not cancel this request.');return;}if(active?.id===id){active=null;$('thread').innerHTML='';$('thread-heading').innerHTML='<strong>Choose a conversation</strong><p class="muted">Your messages will appear here.</p>';$('thread-actions').innerHTML='';$('send-form').classList.add('hidden');}say('Request cancelled. You can now send a fresh request.');await refresh();}
-async function respond(status){const {error}=await db.from('dm_conversations').update({status,updated_at:new Date().toISOString()}).eq('id',active.id).eq('recipient_id',uid);if(error){say('Could not update the request.');return;}say(status==='accepted'?'Request accepted.':'Request declined.');await refresh();await openThread(active.id);}
-async function blockPeer(){if(!active)return;if(!confirm('Block this member? They will no longer be able to contact you.'))return;const peer=otherId(active);const {error}=await db.from('dm_blocks').insert({blocker_id:uid,blocked_id:peer});if(error){say('Could not block this member.');return;}say('Member blocked.');active=null;$('thread').innerHTML='';$('thread-heading').textContent='Member blocked';$('thread-actions').innerHTML='';$('send-form').classList.add('hidden');await refresh();}
-$('new-request').onsubmit=async e=>{e.preventDefault();const peer=selectedPeer,body=$('first-message').value.trim();if(!peer){say('Choose an existing member from the suggestions.');return;}const existing=conversations.find(c=>(c.requester_id===uid&&c.recipient_id===peer.id)||(c.requester_id===peer.id&&c.recipient_id===uid));if(existing){say('A conversation or request with this member already exists. Open it from your list.');return;}const {data:c,error}=await db.from('dm_conversations').insert({requester_id:uid,recipient_id:peer.id,status:'pending'}).select().single();if(error){say('Could not send request. The member may have blocked requests or already have a conversation with you.');return;}const {error:me}=await db.from('dm_messages').insert({conversation_id:c.id,sender_id:uid,body});if(me){await db.from('dm_conversations').delete().eq('id',c.id);say('The message request could not be sent.');return;}$('first-message').value='';$('new-request').classList.add('hidden');selectedPeer=null;say('Message request sent. Aster is preparing a reply…');const {error:asterError}=await db.functions.invoke('aster-reply',{body:{conversation_id:c.id}});if(asterError)say('Request sent. Aster could not reply just now: '+asterError.message);else say('Aster has replied.');await refresh();await openThread(c.id);};
-$('send-form').onsubmit=async e=>{e.preventDefault();if(!active||active.status!=='accepted')return;const body=$('message-body').value.trim();if(!body)return;const {error}=await db.from('dm_messages').insert({conversation_id:active.id,sender_id:uid,body});if(error){say('Message could not be sent.');return;}const id=active.id;$('message-body').value='';await db.from('dm_conversations').update({updated_at:new Date().toISOString()}).eq('id',id);say('Message sent. Aster is preparing a reply…');const {error:asterError}=await db.functions.invoke('aster-reply',{body:{conversation_id:id}});if(asterError)say('Message sent. Aster could not reply just now: '+asterError.message);else say('Aster has replied.');await refresh();await openThread(id);};
-$('show-messages').onclick=()=>{showingRequests=false;renderLists();};$('show-requests').onclick=()=>{showingRequests=true;renderLists();};const params=new URLSearchParams(location.search),memberParam=params.get('member');if(memberParam?.toLowerCase()==='aster')void openAsterDirect();await refresh();const asterRequest=conversations.find(c=>c.requester_id===uid&&c.recipient_id===ASTER_ID&&c.status==='pending');if(asterRequest){say('Sending your existing request to Aster for a reply…');const {error:replyError}=await db.functions.invoke('aster-reply',{body:{conversation_id:asterRequest.id}});await refresh();if(replyError)say('Your request is still pending. Aster could not reply: '+replyError.message);else say('Aster has processed the request. Open the conversation to continue.');}function chooseMember(p){selectedPeer=p;const existing=conversations.find(c=>(c.requester_id===uid&&c.recipient_id===p.id)||(c.requester_id===p.id&&c.recipient_id===uid));if(existing){openThread(existing.id);return;}$('compose-recipient').textContent='Message @'+p.username;$('new-request').classList.remove('hidden');$('first-message').focus();say('Write a message request to @'+p.username+'.');}
-$('directory-search').addEventListener('input',()=>{const q=$('directory-search').value.trim().toLowerCase();const found=profiles.filter(p=>p.id!==uid&&p.username.toLowerCase().includes(q)).slice(0,12);$('member-results').innerHTML=q?found.map(p=>'<div class="item"><strong>@'+esc(p.username)+'</strong><div class="actions"><a class="btn" href="member.html?id='+encodeURIComponent(p.id)+'">Profile</a><button class="btn primary" data-message-user="'+esc(p.id)+'">Message</button></div></div>').join()||'<p class="muted">No matching members.</p>':'<p class="muted">Type a username to find someone.</p>';document.querySelectorAll('[data-message-user]').forEach(b=>b.onclick=()=>{const p=profiles.find(x=>x.id===b.dataset.messageUser);if(p)chooseMember(p);});});
-if(memberParam&&memberParam.toLowerCase()!=='aster'){const target=profiles.find(p=>p.username.toLowerCase()===memberParam.toLowerCase());if(target){$('directory-search').value=target.username;chooseMember(target);}else say('The requested member could not be found.');}const sharedPostId=params.get('post');if(sharedPostId&&/^[0-9a-f-]{36}$/i.test(sharedPostId)){const {data:p}=await db.from('posts').select('id,title').eq('id',sharedPostId).maybeSingle();if(p)$('first-message').value='I thought you might find this discussion interesting: '+location.origin+'/discussion.html?id='+encodeURIComponent(p.id)+' — '+p.title+'\
-\
-';}
-})().catch(error=>{const box=document.getElementById('conversations'),status=document.getElementById('status');if(box)box.textContent='Messaging could not initialise.';if(status)status.textContent='Unexpected messaging error: '+(error?.message||'Please refresh and try again.');});
-</script></body></html>
+</body></html>
