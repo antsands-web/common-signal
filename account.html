@@ -47,7 +47,7 @@ body{padding-bottom:88px!important}
   try{
    const target=new URL(next,window.location.origin);
    if(target.origin!==window.location.origin)return 'profile.html';
-   const page=target.pathname.replace(/^\\/+/, '');
+   const page=target.pathname.replace(/^\/+/, '');
    if(page==='community.html'||page==='signals.html')return page;
    if(page==='discussion.html'&&/^[0-9a-f-]{36}$/i.test(target.searchParams.get('id')||''))return page+target.search;
   }catch(e){}
