@@ -151,5 +151,17 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("security definer", migration.lower())
         self.assertIn("0008_private_vote_summaries.sql", workflow)
 
+    def test_avatar_studio_is_customizable_and_linked(self):
+        page = self.read("avatar-studio.html")
+        for control in ("style", "shape", "palette", "background", "eyes", "expression", "accessory", "texture", "personality", "pattern"):
+            self.assertIn(f'id="{control}"', page)
+        self.assertIn("Surprise me", page)
+        self.assertIn("Download SVG", page)
+        self.assertIn("Download PNG", page)
+        self.assertIn("localStorage.setItem('common-signal-avatar'", page)
+        self.assertIn("Nothing is uploaded or shared", page)
+        self.assertIn("avatar-studio.html", self.read("index.html"))
+        self.assertIn("avatar-studio.html", self.read("profile.html"))
+
 if __name__ == "__main__":
     unittest.main()
