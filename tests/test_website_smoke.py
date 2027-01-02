@@ -41,6 +41,8 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("edit-comment", page)
         self.assertIn("delete-comment", page)
         self.assertIn("toggleSave", page)
+        self.assertIn('id="share"', page)
+        self.assertIn("async function sharePost", page)
         self.assertIn("content_reports", page)
         self.assertIn("validate_common_signal_comment_parent", self.read("backend/supabase/migrations/0005_threaded_comment_integrity.sql"))
 
@@ -50,6 +52,9 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn('id="expand-composer"', page)
         self.assertIn('data-vote="1"', page)
         self.assertIn('data-vote="-1"', page)
+        self.assertIn('data-share="', page)
+        self.assertIn("async function sharePost", page)
+        self.assertIn("const own=await client.from('posts')", page)
         self.assertIn('discussion.html?id=', page)
         discussion = self.read("discussion.html")
         self.assertIn('id="reply"', discussion)
