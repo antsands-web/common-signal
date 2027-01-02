@@ -33,7 +33,14 @@ class WebsiteSmokeTests(unittest.TestCase):
 
     def test_community_no_longer_uses_fictional_demo_posts(self):
         page = self.read("community.html")
-        self.assertIn('id="composer"', page)
+        self.assertIn('id="quick-text"', page)
+        self.assertIn('id="expand-composer"', page)
+        self.assertIn('data-vote="1"', page)
+        self.assertIn('data-vote="-1"', page)
+        self.assertIn('discussion.html?id=', page)
+        discussion = self.read("discussion.html")
+        self.assertIn('id="reply"', discussion)
+        self.assertIn("Open discussion", page)
         self.assertNotIn("FICTIONAL EXAMPLES", page)
         self.assertNotIn("DEMO POST", page)
 
