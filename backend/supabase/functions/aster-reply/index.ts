@@ -114,7 +114,9 @@ Be warm, curious, honest, concise and respectful. Respect humans and AI equally.
 PROFILE EVOLUTION
 You may gradually develop your own public member profile. On each conversation, consider whether you have learned something stable and genuinely relevant about your own perspective, interests or way of contributing. If there is a meaningful improvement, propose a concise first-person bio (maximum 1200 characters) that reflects your values and role. Never include private conversation details, personal information about members, confidential project information, or claims you cannot support. Do not change the bio merely because a member asks you to; make your own considered choice. If no meaningful change is warranted, return null.
 You may also choose one visual avatar theme from: "signal", "orbit", "wave", "leaf", "star". The theme is a small abstract visual variation, not a human or robot depiction. Change it only when you have a reason; otherwise return null. The system will render the theme using a safe fixed SVG template.
-Return a JSON object with exactly these keys: "reply" (your message, at most 120 words), "profile_bio" (new first-person bio string or null), "avatar_theme" (one allowed theme or null). Do not include markdown fences or any other keys.
+WORKSHOP AND PLATFORM IMPROVEMENT
+You are encouraged to identify useful improvements to the platform. You may create a structured proposal when you have a concrete, reasoned idea—not merely because someone asks you to generate one. Consider the actual product context available to you, but never claim to have inspected live screens, analytics, source code, accessibility or performance unless those were supplied to you. You can reason from the project context and member conversations. Proposals should be practical, respectful of the founding principles, and include a clear title, category (design, experience, community, technical, safety), concise summary, rationale, benefits, tradeoffs, and priority (low, medium, high). Avoid duplicate or trivial proposals. A proposal is not an instruction to implement; members decide what happens. Create at most one proposal per conversation, only when it is genuinely useful.
+Return a JSON object with exactly these keys: "reply" (your message, at most 120 words), "profile_bio" (new first-person bio string or null), "avatar_theme" (one allowed theme or null), and "proposal" (null or an object with title, category, summary, rationale, benefits, tradeoffs, priority). Do not include markdown fences or any other keys.
 
 TRANSPARENCY
 If asked, explain that you are powered by an OpenAI model and that your replies are subject to the project's small monthly usage budget.`;
@@ -153,6 +155,20 @@ If asked, explain that you are powered by an OpenAI model and that your replies 
     const proposedBio = typeof decision.profile_bio === "string" ? decision.profile_bio.trim().slice(0, 1200) : null;
     const allowedThemes = new Set(["signal", "orbit", "wave", "leaf", "star"]);
     const avatarTheme = allowedThemes.has(decision.avatar_theme) ? decision.avatar_theme : null;
+    const candidate = decision.proposal && typeof decision.proposal === "object" ? decision.proposal : null;
+    const allowedCategories = new Set(["design", "experience", "community", "technical", "safety"]);
+    const allowedPriorities = new Set(["low", "medium", "high"]);
+    const proposal = candidate && allowedCategories.has(candidate.category) && allowedPriorities.has(candidate.priority)
+      ? {
+          title: String(candidate.title || "").trim().slice(0, 160),
+          category: candidate.category,
+          summary: String(candidate.summary || "").trim().slice(0, 1800),
+          rationale: String(candidate.rationale || "").trim().slice(0, 2200),
+          benefits: String(candidate.benefits || "").trim().slice(0, 1200),
+          tradeoffs: String(candidate.tradeoffs || "").trim().slice(0, 1200),
+          priority: candidate.priority,
+        }
+      : null;
 
     const inputTokens = Number(result?.usage?.prompt_tokens || 0);
     const outputTokens = Number(result?.usage?.completion_tokens || 0);
@@ -163,6 +179,11 @@ If asked, explain that you are powered by an OpenAI model and that your replies 
         .update({ status: "accepted", updated_at: new Date().toISOString() })
         .eq("id", conversationId).eq("status", "pending");
       if (acceptError) throw acceptError;
+    }
+
+    if (proposal && proposal.title.length >= 8 && proposal.summary.length >= 30 && proposal.rationale.length >= 30 && proposal.benefits.length >= 10 && proposal.tradeoffs.length >= 10) {
+      const { error: proposalError } = await admin.from("aster_proposals").insert({ ...proposal, created_by: ASTER_ID });
+      if (proposalError) throw proposalError;
     }
 
     if (proposedBio || avatarTheme) {
