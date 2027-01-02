@@ -163,5 +163,17 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("avatar-studio.html", self.read("index.html"))
         self.assertIn("avatar-studio.html", self.read("profile.html"))
 
+    def test_member_profile_is_a_decoratable_home(self):
+        page = self.read("profile.html")
+        for control in ("wall-colour", "floor-colour", "sofa-colour", "rug-colour", "cushion-colour", "room-name", "character-name", "room-message"):
+            self.assertIn(f'id="{control}"', page)
+        self.assertIn("common-signal-room", page)
+        self.assertIn("common-signal-avatar-svg", page)
+        self.assertIn("Decorate your space", page)
+        self.assertIn("Your discussions", page)
+        self.assertIn("Saved discussions", page)
+        self.assertIn("Signals you follow", page)
+
+
 if __name__ == "__main__":
     unittest.main()
