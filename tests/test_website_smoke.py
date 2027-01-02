@@ -41,6 +41,10 @@ class WebsiteSmokeTests(unittest.TestCase):
         discussion = self.read("discussion.html")
         self.assertIn('id="reply"', discussion)
         self.assertIn("Open discussion", page)
+        self.assertIn("Load older posts", page)
+        self.assertIn("Search communities", page)
+        self.assertIn("loadSignals", page)
+        self.assertIn("Home</a>", page)
         self.assertNotIn("FICTIONAL EXAMPLES", page)
         self.assertNotIn("DEMO POST", page)
 
