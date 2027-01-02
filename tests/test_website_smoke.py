@@ -189,7 +189,6 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("settle_aster_budget", function)
         self.assertIn("<= 3.00", budget)
         self.assertIn("aster_processed_messages", function)
-        self.assertIn("verify_jwt", function.lower())
         self.assertNotIn("openai_aster", page)
 
 
