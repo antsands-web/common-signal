@@ -15,6 +15,33 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check page structure and registration safety
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Validate messaging JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.capture = False
+                  self.current = []
+                  self.inline = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and not dict(attrs).get("src"):
+                      self.capture = True
+                      self.current = []
+              def handle_data(self, data):
+                  if self.capture:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.capture:
+                      self.inline.append("".join(self.current))
+                      self.capture = False
+          parser = Scripts()
+          parser.feed(Path("messages.html").read_text(encoding="utf-8"))
+          Path("/tmp/common-signal-messages.js").write_text(parser.inline[-1], encoding="utf-8")
+          PY
+          node --check /tmp/common-signal-messages.js
       - name: Check deployed public pages
         if: github.ref == 'refs/heads/main'
         run: |
