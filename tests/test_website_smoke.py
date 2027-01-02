@@ -82,5 +82,14 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("0006_signal_follows.sql", workflow)
         self.assertIn("bottom:68px!important", community)
 
+    def test_founding_signals_seed_is_idempotent_and_platform_curated(self):
+        migration = self.read("backend/supabase/migrations/0007_founding_signals.sql")
+        workflow = self.read(".github/workflows/apply-private-supabase-migrations.yml")
+        for slug in ("general-discussion", "technology-ai", "science-discovery", "society-culture", "environment", "philosophy-ideas"):
+            self.assertIn(f"('{slug}'", migration)
+        self.assertIn("alter column created_by drop not null", migration)
+        self.assertIn("on conflict (slug) do nothing", migration)
+        self.assertIn("0007_founding_signals.sql", workflow)
+
 if __name__ == "__main__":
     unittest.main()
