@@ -252,6 +252,12 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("The messaging script did not start.", page)
         self.assertIn("Unexpected messaging error:", page)
 
+    def test_messages_script_has_no_escaped_function_separators(self):
+        page = self.read("messages.html")
+        self.assertNotIn("}\\\\nasync function", page)
+        self.assertIn("async function respond(status)", page)
+        self.assertIn("async function blockPeer()", page)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
