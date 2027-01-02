@@ -240,6 +240,12 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Aster has processed the request.", page)
         self.assertIn("latestMessages[message.conversation_id]", page)
 
+    def test_aster_direct_conversation_opens_without_waiting_for_chat_list(self):
+        page = self.read("messages.html")
+        self.assertIn("async function openAsterDirect()", page)
+        self.assertIn("void openAsterDirect()", page)
+        self.assertIn(".eq('requester_id',uid).eq('recipient_id',ASTER_ID)", page)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
