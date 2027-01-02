@@ -1,6 +1,8 @@
 name: Apply private Supabase migrations
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       confirm_private_test:
@@ -13,7 +15,7 @@ permissions:
 
 jobs:
   migrate:
-    if: github.event.inputs.confirm_private_test == 'APPLY'
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm_private_test == 'APPLY') || (github.event_name == 'push' && github.event.head_commit.message == 'Apply messaging migration once')
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
@@ -46,6 +48,7 @@ jobs:
             --file backend/supabase/migrations/0005_threaded_comment_integrity.sql \
             --file backend/supabase/migrations/0006_signal_follows.sql \
             --file backend/supabase/migrations/0007_founding_signals.sql \
-            --file backend/supabase/migrations/0008_private_vote_summaries.sql
+            --file backend/supabase/migrations/0008_private_vote_summaries.sql \
+            --file backend/supabase/migrations/0009_private_messages_and_signal_shares.sql
           unset PGPASSWORD SUPABASE_DB_PASSWORD
           echo "Private prototype migrations applied."
