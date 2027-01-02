@@ -114,6 +114,26 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("safeDestination", account)
         self.assertIn("target.searchParams.get('id')", account)
 
+    def test_private_messages_and_signal_shares_are_present_and_restricted(self):
+        page = self.read("messages.html")
+        discussion = self.read("discussion.html")
+        community = self.read("community.html")
+        migration = self.read("backend/supabase/migrations/0009_private_messages_and_signal_shares.sql")
+        privacy = self.read("privacy.html")
+        self.assertIn("Send message request", page)
+        self.assertIn("Accept request", page)
+        self.assertIn("Block member", page)
+        self.assertIn("dm_messages", page)
+        self.assertIn("Share to Signal", discussion)
+        self.assertIn("signal_shares", discussion)
+        self.assertIn("Shared to this Signal", community)
+        self.assertIn("messages.html?post=", discussion)
+        self.assertIn("dm_conversations", migration)
+        self.assertIn("Members send accepted messages or one opening request", migration)
+        self.assertIn("Members can read Signal shares", migration)
+        self.assertIn("Private message contents", privacy)
+        self.assertIn("0009_private_messages_and_signal_shares.sql", self.read(".github/workflows/apply-private-supabase-migrations.yml"))
+
     def test_posts_require_an_existing_signal_and_vote_counts_use_private_aggregate_rpc(self):
         community = self.read("community.html")
         discussion = self.read("discussion.html")
