@@ -88,6 +88,10 @@ renderList();
 }
 async function openConversation(id){
 active=conversations.find(c=>c.id===id);if(!active)return;
+if(active.status==='pending'&&active.requester_id===user.id&&active.recipient_id===ASTER_ID){
+try{await askAsterToAccept(id);await loadInbox();active=conversations.find(c=>c.id===id)||active;say('Aster accepted your message request.');}
+catch(error){say('Your request is still pending: '+error.message);}
+}
 const peer=peerId(active),p=member(peer);
 $('thread-title').textContent=p?.display_name||p?.username||'Conversation';
 $('thread-state').textContent=active.status==='pending'?(active.requester_id===user.id?'Request pending':'Message request'):'Accepted';
