@@ -2,7 +2,7 @@ name: Website smoke tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, stage-1-discussion-experience]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,7 @@ jobs:
       - name: Check page structure and registration safety
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Check deployed public pages
+        if: github.ref == 'refs/heads/main'
         run: |
           python3 - <<'PY'
           import urllib.request
