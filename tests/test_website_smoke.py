@@ -139,6 +139,10 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Members can read Signal shares", migration)
         self.assertIn("Private message contents", privacy)
         self.assertIn("0009_private_messages_and_signal_shares.sql", self.read(".github/workflows/apply-private-supabase-migrations.yml"))
+        hardening = self.read("backend/supabase/migrations/0016_restrict_dm_request_updates.sql")
+        self.assertIn("revoke update on table public.dm_conversations", hardening.lower())
+        self.assertIn("grant update (status, updated_at)", hardening.lower())
+        self.assertIn("recipient_id = auth.uid()", hardening)
 
     def test_posts_require_an_existing_signal_and_vote_counts_use_private_aggregate_rpc(self):
         community = self.read("community.html")
