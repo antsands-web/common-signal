@@ -127,13 +127,13 @@ class WebsiteSmokeTests(unittest.TestCase):
         community = self.read("community.html")
         migration = self.read("backend/supabase/migrations/0009_private_messages_and_signal_shares.sql")
         privacy = self.read("privacy.html")
-        self.assertIn("Write your first message", page)
-        self.assertIn("Search members…", page)
-        self.assertIn("show-requests", page)
-        self.assertIn("latestMessages", page)
+        self.assertIn("Send message request", page)
         self.assertIn("Accept request", page)
-        self.assertIn("Block member", page)
+        self.assertIn("Decline", page)
+        self.assertIn("Request pending", page)
+        self.assertIn("reply-form", page)
         self.assertIn("dm_messages", page)
+        self.assertIn("on('postgres_changes'", page)
         self.assertIn("Share to Signal", discussion)
         self.assertIn("signal_shares", discussion)
         self.assertIn("Shared to this Signal", community)
@@ -226,37 +226,16 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Search could not start:", script)
         self.assertIn("Search failed:", script)
 
-    def test_messages_report_loading_timeouts_and_database_errors(self):
+    def test_messages_are_a_request_first_chat_system(self):
         page = self.read("messages.html")
-        self.assertIn("12000", page)
-        self.assertIn("Messaging database request timed out.", page)
-        self.assertIn("Could not load messages:", page)
-        self.assertIn("avatar_svg,bio", page)
-
-    def test_messages_bound_auth_startup_and_process_existing_aster_request(self):
-        page = self.read("messages.html")
-        self.assertIn("Sign-in check timed out.", page)
-        self.assertIn("asterRequest=conversations.find", page)
-        self.assertIn("Aster has processed the request.", page)
-        self.assertIn("latestMessages[message.conversation_id]", page)
-
-    def test_aster_direct_conversation_opens_without_waiting_for_chat_list(self):
-        page = self.read("messages.html")
-        self.assertIn("async function openAsterDirect()", page)
-        self.assertIn("void openAsterDirect()", page)
-        self.assertIn(".eq('requester_id',uid).eq('recipient_id',ASTER_ID)", page)
-
-    def test_messages_have_independent_startup_watchdog_and_error_handler(self):
-        page = self.read("messages.html")
-        self.assertIn("window.__csMessagesStarted=false", page)
-        self.assertIn("The messaging script did not start.", page)
-        self.assertIn("Unexpected messaging error:", page)
-
-    def test_messages_script_has_no_escaped_function_separators(self):
-        page = self.read("messages.html")
-        self.assertNotIn("}\\nasync function", page)
-        self.assertIn("async function respond(status)", page)
-        self.assertIn("async function blockPeer()", page)
+        for text in ("Send message request", "Accept request", "Decline", "Waiting for", "Write a message", "Aster accepted your request", "on('postgres_changes'"):
+            self.assertIn(text, page)
+        self.assertIn("await askAsterToAccept(id)", page)
+        self.assertIn("async function respondToRequest(status)", page)
+        self.assertIn("async function loadInbox()", page)
+        self.assertIn("async function openConversation(id)", page)
+        self.assertNotIn("window.__csMessagesStarted", page)
+        self.assertNotIn("The messaging script did not start.", page)
 
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
