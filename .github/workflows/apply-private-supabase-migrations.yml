@@ -43,6 +43,6 @@ jobs:
             --file backend/supabase/migrations/0002_discussion_core.sql \
             --file backend/supabase/migrations/0003_auth_profile_trigger.sql \
             --file backend/supabase/migrations/0004_public_feed_reads.sql \
-            --file backend/supabase/migrations/0005_threaded_comment_integrity.sql
+            --file backend/supabase/migrations/0005_threaded_comment_integrity.sql \
           unset PGPASSWORD SUPABASE_DB_PASSWORD
           echo "Private prototype migrations applied."
