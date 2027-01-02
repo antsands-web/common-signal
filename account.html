@@ -47,11 +47,11 @@ main{width:min(480px,calc(100% - 28px));margin:42px auto;flex:1}.eyebrow{color:v
   const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
   if(!email||!password){status.textContent='Enter your email and password.';return;}
   busy(true);status.textContent='Signing in…';
-  try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;status.textContent='Signed in. Opening your profile…';window.location.href='profile.html';}
+  try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;status.textContent='Signed in. Opening the community…';const next=new URLSearchParams(window.location.search).get('next');window.location.href=(next==='community.html'?'community.html':'profile.html');}
   catch(e){status.textContent=e.message||'Sign-in failed.';}finally{busy(false);}
  });
  const {data:{session}}=await client.auth.getSession();
- if(session)window.location.replace('profile.html');
+ if(session){const next=new URLSearchParams(window.location.search).get('next');window.location.replace(next==='community.html'?'community.html':'profile.html');}
 })();
 </script>
 </body></html>
