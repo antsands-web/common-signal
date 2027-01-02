@@ -40,10 +40,12 @@
   const filtered=posts.filter(p=>(p.title+' '+p.body).toLowerCase().includes(term));
   if(!filtered.length){feed.innerHTML='<div class="empty">No posts match that search.</div>';return;}
   const ids=filtered.map(p=>p.id);
-  const [{data:comments},{data:votes}]=await Promise.all([
-   client.from('comments').select('id,post_id,author_id,parent_id,body,created_at,profiles(username)').in('post_id',ids).order('created_at'),
-   client.from('post_votes').select('post_id,value').in('post_id',ids)
+  const [{data:comments},{data:votes},{data:profiles}]=await Promise.all([
+   client.from('comments').select('id,post_id,author_id,parent_id,body,created_at').in('post_id',ids).order('created_at'),
+   client.from('post_votes').select('post_id,user_id,value').in('post_id',ids),
+   client.from('profiles').select('id,username')
   ]);
+  const names=new Map((profiles||[]).map(x=>[x.id,x.username]));
   feed.innerHTML=filtered.map(p=>{
    const pc=(comments||[]).filter(c=>c.post_id===p.id), pv=(votes||[]).filter(v=>v.post_id===p.id);
    const score=pv.reduce((n,v)=>n+v.value,0), mine=pv.find(v=>v.user_id===uid);
@@ -61,7 +63,12 @@
  }
  async function vote(postId,value){const {data:existing}=await client.from('post_votes').select('value').eq('post_id',postId).eq('user_id',uid).maybeSingle();let result;if(existing?.value===value)result=await client.from('post_votes').delete().eq('post_id',postId).eq('user_id',uid);else result=await client.from('post_votes').upsert({post_id:postId,user_id:uid,value},{onConflict:'post_id,user_id'});if(result.error){alert('Your vote could not be saved. Please try again.');return;}await load();}
  $('composer').addEventListener('submit',async e=>{e.preventDefault();const title=$('post-title').value.trim(),body=$('post-body').value.trim(),st=$('compose-status'),button=$('publish');if(!title||!body)return;button.disabled=true;st.textContent='Publishing…';
-  const {data:signal,error:signalError}=await client.from('signals').select('id').eq('slug','commons').maybeSingle();
+  let {data:signal,error:signalError}=await client.from('signals').select('id').eq('slug','commons').maybeSingle();
+  if(!signal && !signalError){
+   const made=await client.from('signals').insert({slug:'commons',name:'The Common Signal',description:'The shared community conversation.',created_by:uid}).select('id').single();
+   if(!made.error)signal=made.data;
+   else {const retry=await client.from('signals').select('id').eq('slug','commons').maybeSingle();signal=retry.data;}
+  }
   if(signalError||!signal){st.textContent='The community space is not fully configured yet. Please try again later.';button.disabled=false;return;}
   const {error}=await client.from('posts').insert({signal_id:signal.id,author_id:uid,title,body});
   if(error){st.textContent='Your post could not be published. Please try again.';button.disabled=false;return;}
