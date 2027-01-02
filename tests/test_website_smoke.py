@@ -246,6 +246,12 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("void openAsterDirect()", page)
         self.assertIn(".eq('requester_id',uid).eq('recipient_id',ASTER_ID)", page)
 
+    def test_messages_have_independent_startup_watchdog_and_error_handler(self):
+        page = self.read("messages.html")
+        self.assertIn("window.__csMessagesStarted=false", page)
+        self.assertIn("The messaging script did not start.", page)
+        self.assertIn("Unexpected messaging error:", page)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
