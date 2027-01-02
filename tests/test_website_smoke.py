@@ -37,5 +37,16 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("not real member activity", page)
         self.assertIn("DEMO POST", page)
 
+
+    def test_community_has_native_member_composer_and_feed(self):
+        page = self.read("community.html")
+        self.assertIn('id="composer"', page)
+        self.assertIn("from('posts')", page)
+        self.assertIn("from('comments')", page)
+        self.assertIn("from('post_votes')", page)
+        self.assertIn("from('content_reports')", page)
+        self.assertNotIn("issues/new?template=share-an-idea.yml", page)
+        self.assertIn("New registrations are temporarily paused", page)
+
 if __name__ == "__main__":
     unittest.main()
