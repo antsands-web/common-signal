@@ -2,7 +2,7 @@ name: Website smoke tests
 
 on:
   push:
-    branches: [main, stage-1-discussion-experience]
+    branches: [main, stage-1-discussion-experience, stage-2-discovery-and-feeds]
   workflow_dispatch:
 
 permissions:
