@@ -226,6 +226,13 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Search could not start:", script)
         self.assertIn("Search failed:", script)
 
+    def test_messages_report_loading_timeouts_and_database_errors(self):
+        page = self.read("messages.html")
+        self.assertIn("12000", page)
+        self.assertIn("Messaging database request timed out.", page)
+        self.assertIn("Could not load messages:", page)
+        self.assertIn("avatar_svg,bio", page)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
