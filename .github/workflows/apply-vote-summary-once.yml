@@ -1,0 +1,38 @@
+name: Apply missing vote summary migration once
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    if: github.event.head_commit.message == 'Run vote summary migration once'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Apply vote summary migration
+        env:
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_PROJECT_REF: ocgqgunectmghqqdzgmp
+          SUPABASE_DB_HOST: aws-1-eu-west-1.pooler.supabase.com
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_DB_PASSWORD" ]; then
+            echo "Missing SUPABASE_DB_PASSWORD environment secret."
+            exit 1
+          fi
+          export PGPASSWORD="$SUPABASE_DB_PASSWORD"
+          psql "host=$SUPABASE_DB_HOST port=5432 dbname=postgres user=postgres.$SUPABASE_PROJECT_REF sslmode=require" \
+            --set ON_ERROR_STOP=1 \
+            --file backend/supabase/migrations/0008_private_vote_summaries.sql
+          unset PGPASSWORD SUPABASE_DB_PASSWORD
+          echo "Vote summary migration applied."
