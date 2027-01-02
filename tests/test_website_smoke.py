@@ -44,6 +44,9 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn('id="share"', page)
         self.assertIn("function sharePost", page)
         self.assertIn("content_reports", page)
+        self.assertIn("status:remove?\"resolved\":\"reviewing\"", self.read("backend/supabase/functions/aster-moderate/index.ts"))
+        self.assertIn("An appeal route is being prepared", page)
+        self.assertNotIn("can be appealed", page)
         self.assertIn("validate_common_signal_comment_parent", self.read("backend/supabase/migrations/0005_threaded_comment_integrity.sql"))
 
     def test_community_no_longer_uses_fictional_demo_posts(self):
