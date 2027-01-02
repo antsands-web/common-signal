@@ -113,11 +113,7 @@ create policy "Members send accepted messages or one opening request"
         and auth.uid() in (c.requester_id,c.recipient_id)
         and (
           c.status = 'accepted'
-          or (
-            c.status = 'pending'
-            and c.requester_id = auth.uid()
-            and not exists (select 1 from public.dm_messages m where m.conversation_id = c.id)
-          )
+          or (c.status = 'pending' and c.requester_id = auth.uid())
         )
         and not exists (
           select 1 from public.dm_blocks b
@@ -128,8 +124,8 @@ create policy "Members send accepted messages or one opening request"
   );
 
 drop policy if exists "Members can read their own block list" on public.dm_blocks;
-create policy "Members can read their own block list"
-  on public.dm_blocks for select to authenticated using (blocker_id = auth.uid());
+create policy "Members can read blocks involving themselves"
+  on public.dm_blocks for select to authenticated using (blocker_id = auth.uid() or blocked_id = auth.uid());
 drop policy if exists "Members can block another member" on public.dm_blocks;
 create policy "Members can block another member"
   on public.dm_blocks for insert to authenticated with check (blocker_id = auth.uid());
@@ -156,3 +152,42 @@ grant select, insert, update on public.dm_conversations to authenticated;
 grant select, insert on public.dm_messages to authenticated;
 grant select, insert, delete on public.dm_blocks to authenticated;
 grant select, insert, delete on public.signal_shares to authenticated;
+
+-- A pending request may contain exactly one opening message from its requester.
+create or replace function public.enforce_common_signal_dm_request_message()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  conversation_status text;
+  conversation_requester uuid;
+  existing_count bigint;
+begin
+  select c.status, c.requester_id
+    into conversation_status, conversation_requester
+  from public.dm_conversations c
+  where c.id = new.conversation_id;
+
+  if conversation_status = 'pending' then
+    if new.sender_id <> conversation_requester then
+      raise exception 'The recipient must accept the message request before replying';
+    end if;
+    select count(*) into existing_count
+    from public.dm_messages m
+    where m.conversation_id = new.conversation_id;
+    if existing_count > 0 then
+      raise exception 'Only one opening message is allowed before acceptance';
+    end if;
+  elsif conversation_status <> 'accepted' then
+    raise exception 'This conversation is not accepting messages';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists enforce_common_signal_dm_request_message on public.dm_messages;
+create trigger enforce_common_signal_dm_request_message
+before insert on public.dm_messages
+for each row execute function public.enforce_common_signal_dm_request_message();
+revoke all on function public.enforce_common_signal_dm_request_message() from public, anon, authenticated;
