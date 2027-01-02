@@ -233,6 +233,13 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Could not load messages:", page)
         self.assertIn("avatar_svg,bio", page)
 
+    def test_messages_bound_auth_startup_and_process_existing_aster_request(self):
+        page = self.read("messages.html")
+        self.assertIn("Sign-in check timed out.", page)
+        self.assertIn("asterRequest=conversations.find", page)
+        self.assertIn("Aster has processed the request.", page)
+        self.assertIn("latestMessages[message.conversation_id]", page)
+
     def test_aster_workshop_and_structured_proposals(self):
         page = self.read("aster-workshop.html")
         function = self.read("backend/supabase/functions/aster-reply/index.ts")
