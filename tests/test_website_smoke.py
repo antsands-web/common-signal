@@ -91,5 +91,22 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("on conflict (slug) do nothing", migration)
         self.assertIn("0007_founding_signals.sql", workflow)
 
+    def test_posts_require_an_existing_signal_and_vote_counts_use_private_aggregate_rpc(self):
+        community = self.read("community.html")
+        discussion = self.read("discussion.html")
+        migration = self.read("backend/supabase/migrations/0008_private_vote_summaries.sql")
+        workflow = self.read(".github/workflows/apply-private-supabase-migrations.yml")
+        self.assertIn('id="post-signal"', community)
+        self.assertIn("Choose a Signal", community)
+        self.assertIn("const signalId=$('post-signal').value", community)
+        self.assertNotIn(".eq('slug','commons')", community)
+        self.assertIn("get_post_vote_summaries", community)
+        self.assertIn("get_post_vote_summaries", discussion)
+        self.assertNotIn(".from('post_votes').select('post_id,user_id,value')", community)
+        self.assertNotIn(".from('post_votes').select('user_id,value')", discussion)
+        self.assertIn("Members read own votes", migration)
+        self.assertIn("security definer", migration.lower())
+        self.assertIn("0008_private_vote_summaries.sql", workflow)
+
 if __name__ == "__main__":
     unittest.main()
