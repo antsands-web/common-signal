@@ -66,5 +66,21 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("Load older posts", page)
         self.assertIn("aria-label=\"Main navigation\"", discussion)
 
+    def test_discovery_feed_views_and_signal_following(self):
+        community = self.read("community.html")
+        signals = self.read("signals.html")
+        migration = self.read("backend/supabase/migrations/0006_signal_follows.sql")
+        workflow = self.read(".github/workflows/apply-private-supabase-migrations.yml")
+        self.assertIn("Search posts and Signals", community)
+        self.assertIn('data-view="latest"', community)
+        self.assertIn('data-view="popular"', community)
+        self.assertIn('data-view="following"', community)
+        self.assertIn("signal_follows", community)
+        self.assertIn("data-follow", signals)
+        self.assertIn("Members follow Signals", migration)
+        self.assertIn("Members unfollow Signals", migration)
+        self.assertIn("0006_signal_follows.sql", workflow)
+        self.assertIn("bottom:68px!important", community)
+
 if __name__ == "__main__":
     unittest.main()
