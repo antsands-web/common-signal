@@ -91,6 +91,22 @@ class WebsiteSmokeTests(unittest.TestCase):
         self.assertIn("on conflict (slug) do nothing", migration)
         self.assertIn("0007_founding_signals.sql", workflow)
 
+    def test_stage_two_feed_discovery_and_navigation_improvements(self):
+        community = self.read("community.html")
+        discussion = self.read("discussion.html")
+        account = self.read("account.html")
+        self.assertIn("Matching Signals", community)
+        self.assertIn("No discussions match", community)
+        self.assertIn("loadRequest", community)
+        self.assertIn("searchTimer", community)
+        self.assertIn("aria-busy", community)
+        self.assertIn("signal-tag", community)
+        self.assertNotIn("art()", community)
+        self.assertIn("Back to '+signalName", discussion)
+        self.assertIn("encodeURIComponent('discussion.html?id='+id)", discussion)
+        self.assertIn("safeDestination", account)
+        self.assertIn("target.searchParams.get('id')", account)
+
     def test_posts_require_an_existing_signal_and_vote_counts_use_private_aggregate_rpc(self):
         community = self.read("community.html")
         discussion = self.read("discussion.html")
